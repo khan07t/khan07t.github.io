@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block side %}
+<a class="back" href="{{ root }}#projects">Back to all projects</a>
+<div class="name small-name">{{ site.name }}</div>
+<nav aria-label="On this page">
+{% for h in headings %}<a href="#{{ h.id }}">{{ h.name }}</a>
+{% endfor %}</nav>
+{% if p.code %}<div class="buttons"><a class="button" href="{{ p.code }}">See the code</a></div>{% endif %}
+{% endblock %}
+{% block main %}
+<article class="story">
+<h1>{{ p.title }}</h1>
+<p class="lead">{{ p.intro or p.summary }}</p>
+<dl>
+<div><dt>Role</dt><dd>{{ p.role }}</dd></div>
+<div><dt>When</dt><dd>{{ p.when }}</dd></div>
+<div><dt>Built with</dt><dd>{{ p.built_with }}</dd></div>
+</dl>
+{{ body }}
+<p class="links">{% if p.code %}<a href="{{ p.code }}">See the code</a>{% endif %}<a href="{{ root }}#projects">Back to all projects</a></p>
+</article>
+{% endblock %}

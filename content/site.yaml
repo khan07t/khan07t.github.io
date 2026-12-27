@@ -1,0 +1,35 @@
+name: Adnan Khan
+role: Data Scientist, Köln
+url: https://khan07t.github.io
+intro: I find patterns in messy images and machine data, and build the models and dashboards that people use to act on them.
+email: khan.adnan770@gmail.com
+linkedin: https://www.linkedin.com/in/adnan-khan-182380149/
+github: https://github.com/khan07t
+cv: Adnan_Khan_CV.pdf
+availability: I'm in Köln and open to roles across NRW or fully remote.
+
+# Fill this in to add an Impressum page and a link to it on every page.
+# Example: address: ["Street 1", "50667 Köln", "Germany"]
+address: []
+
+numbers:
+  - {value: 67% to 89%, text: "precision of trivago's image tagging model, over three releases"}
+  - {value: 9.35M, text: Volkswagen plant alarms grouped into error cascades}
+  - {value: 5 min to 72 s, text: full load time of a trivago dashboard}
+  - {value: "120 to 1,000", text: "bank applications processed per day, through automation at TCS"}
+
+experience:
+  - when: 2024 to 2026
+    title: Data Scientist, trivago
+    text: Retrained and evaluated the production image tagging model, built Looker dashboards, and wrote the labelling guideline that raised annotator agreement from 76% to 93.9%.
+  - when: 2019 to 2022
+    title: RPA Developer, Tata Consultancy Services
+    text: Delivered over 30 automations for NatWest and Royal Bank of Scotland, from first design to handover.
+  - when: "2026"
+    title: M.Eng. Industrial Informatics
+    text: Hochschule Emden/Leer, specialising in data analytics.
+
+skills:
+  - {name: Analysis and models, text: "Python, SQL, pandas, scikit-learn, PyTorch, computer vision, NLP, clustering"}
+  - {name: Dashboards, text: "Looker, LookML, Looker Studio, Power BI"}
+  - {name: Data and deployment, text: "BigQuery, Spark, Docker, Vertex AI, Git"}

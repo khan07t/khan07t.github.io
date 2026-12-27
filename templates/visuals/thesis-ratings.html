@@ -1,0 +1,9 @@
+<div class="panel">
+<b class="chart-title">Half of all ratings were a 4 or 5</b>
+<div class="columns">{% for v in [15.2, 13.0, 22.2, 19.7, 29.9] %}<div><strong>{{ v|round|int }}%</strong><i{% if loop.index > 3 %} class="good"{% endif %} style="height:{{ (v * 6)|round|int }}px"></i><span>{{ loop.index }}</span></div>{% endfor %}</div>
+<span class="note">Share of ratings from 1 (not useful) to 5 (very useful)</span>
+</div>
+<div class="pair wide">
+<div><b class="blue">Best rated, 4.08</b><p class="quote">Does the appliance look modern and in good, clean condition?</p></div>
+<div><b class="yellow">Worst rated, 2.19</b><p class="quote">Is this a "Frame" style TV that displays artwork when not in use?</p></div>
+</div>

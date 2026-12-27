@@ -1,0 +1,5 @@
+<div class="panel bars">
+<div><b class="chart-title">How well it finds each amenity</b><span class="note">F1 score on 1,531 hand-labelled images. 1.0 would be perfect.</span></div>
+{% for name, v in [("TV", 0.79), ("Bathtub", 0.76), ("Hairdryer", 0.76), ("Kettle", 0.69), ("Mirror", 0.60)] %}<div class="bar"><span>{{ name }}</span><div><i{% if v < 0.65 %} class="low"{% endif %} style="width:{{ (v * 100)|round|int }}%"></i></div><strong>{{ "%.2f"|format(v) }}</strong></div>
+{% endfor %}<span class="note">Mirrors were the weak spot, so I'd leave them out of a first launch.</span>
+</div>

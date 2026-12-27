@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding the alarms that belong together | Adnan Khan</title>
+<meta name="description" content="When a machine fails, it sets off alarms in the machines around it. I grouped a year of plant alarms into cascades, so engineers can see which faults travel together and when they might come back.">
+<link rel="canonical" href="https://khan07t.github.io/projects/volkswagen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Finding the alarms that belong together | Adnan Khan">
+<meta property="og:description" content="When a machine fails, it sets off alarms in the machines around it. I grouped a year of plant alarms into cascades, so engineers can see which faults travel together and when they might come back.">
+<meta property="og:url" content="https://khan07t.github.io/projects/volkswagen/">
+<meta property="og:image" content="https://khan07t.github.io/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101B1E">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<header class="side">
+
+<a class="back" href="../../#projects">Back to all projects</a>
+<div class="name small-name">Adnan Khan</div>
+<nav aria-label="On this page">
+<a href="#the-problem">The problem</a>
+<a href="#how-it-works">How it works</a>
+<a href="#the-hard-parts">The hard parts</a>
+<a href="#the-result">The result</a>
+</nav>
+<div class="buttons"><a class="button" href="https://github.com/khan07t/error-cascading-recognition">See the code</a></div>
+
+</header>
+<main id="main">
+
+<article class="story">
+<h1>Finding the alarms that belong together</h1>
+<p class="lead">One broken machine can set off alarms across a whole production line. I built a system that groups those alarms, so engineers can look at one fault instead of a long list of messages.</p>
+<dl>
+<div><dt>Role</dt><dd>Master&#39;s project with Volkswagen AG</dd></div>
+<div><dt>When</dt><dd>July 2024 to June 2025</dd></div>
+<div><dt>Built with</dt><dd>Python, PyTorch, BERT, DBSCAN, Docker, Power BI</dd></div>
+</dl>
+<div class="panel graph" data-toggle>
+<div class="lane"><span>Machine A</span><div aria-hidden="true"><i class="c0" style="left:6.0%"></i><i class="c0" style="left:7.15%"></i><i class="c0" style="left:8.3%"></i><i class="c0" style="left:9.45%"></i><i class="c0" style="left:10.6%"></i><i class="c2" style="left:68.0%"></i><i class="c2" style="left:69.15%"></i><i class="c2" style="left:70.3%"></i><i class="c2" style="left:71.45%"></i><i class="c2" style="left:72.6%"></i><i class="c3" style="left:0.01%"></i><i class="c3" style="left:43.8%"></i><i class="c3" style="left:30.54%"></i><i class="c3" style="left:4.42%"></i><i class="c3" style="left:84.32%"></i><i class="c3" style="left:40.04%"></i><i class="c3" style="left:50.71%"></i><i class="c3" style="left:45.82%"></i><i class="c3" style="left:46.28%"></i><i class="c3" style="left:27.6%"></i><i class="c3" style="left:21.42%"></i></div></div>
+<div class="lane"><span>Machine B</span><div aria-hidden="true"><i class="c0" style="left:8.7%"></i><i class="c0" style="left:9.85%"></i><i class="c0" style="left:11.0%"></i><i class="c0" style="left:12.15%"></i><i class="c0" style="left:13.3%"></i><i class="c2" style="left:70.7%"></i><i class="c2" style="left:71.85%"></i><i class="c2" style="left:73.0%"></i><i class="c2" style="left:74.15%"></i><i class="c2" style="left:75.3%"></i><i class="c3" style="left:37.27%"></i><i class="c3" style="left:57.63%"></i><i class="c3" style="left:81.02%"></i><i class="c3" style="left:37.5%"></i><i class="c3" style="left:21.32%"></i><i class="c3" style="left:58.05%"></i><i class="c3" style="left:54.34%"></i><i class="c3" style="left:46.92%"></i><i class="c3" style="left:23.01%"></i></div></div>
+<div class="lane"><span>Machine C</span><div aria-hidden="true"><i class="c0" style="left:11.4%"></i><i class="c0" style="left:12.55%"></i><i class="c0" style="left:13.7%"></i><i class="c0" style="left:14.85%"></i><i class="c0" style="left:16.0%"></i><i class="c1" style="left:37.0%"></i><i class="c1" style="left:38.15%"></i><i class="c1" style="left:39.3%"></i><i class="c1" style="left:40.45%"></i><i class="c1" style="left:41.6%"></i><i class="c2" style="left:73.4%"></i><i class="c2" style="left:74.55%"></i><i class="c2" style="left:75.7%"></i><i class="c2" style="left:76.85%"></i><i class="c2" style="left:78.0%"></i><i class="c3" style="left:30.17%"></i><i class="c3" style="left:1.14%"></i><i class="c3" style="left:18.92%"></i><i class="c3" style="left:56.45%"></i><i class="c3" style="left:69.88%"></i><i class="c3" style="left:1.33%"></i><i class="c3" style="left:86.92%"></i><i class="c3" style="left:51.17%"></i><i class="c3" style="left:9.5%"></i><i class="c3" style="left:59.84%"></i></div></div>
+<div class="lane"><span>Machine D</span><div aria-hidden="true"><i class="c0" style="left:14.1%"></i><i class="c0" style="left:15.25%"></i><i class="c0" style="left:16.4%"></i><i class="c0" style="left:17.55%"></i><i class="c0" style="left:18.7%"></i><i class="c1" style="left:39.7%"></i><i class="c1" style="left:40.85%"></i><i class="c1" style="left:42.0%"></i><i class="c1" style="left:43.15%"></i><i class="c1" style="left:44.3%"></i><i class="c2" style="left:76.1%"></i><i class="c2" style="left:77.25%"></i><i class="c2" style="left:78.4%"></i><i class="c2" style="left:79.55%"></i><i class="c2" style="left:80.7%"></i><i class="c3" style="left:93.98%"></i><i class="c3" style="left:31.41%"></i><i class="c3" style="left:88.34%"></i><i class="c3" style="left:1.84%"></i><i class="c3" style="left:70.31%"></i><i class="c3" style="left:93.03%"></i><i class="c3" style="left:28.12%"></i><i class="c3" style="left:92.9%"></i><i class="c3" style="left:71.71%"></i></div></div>
+<div class="lane"><span>Machine E</span><div aria-hidden="true"><i class="c0" style="left:16.8%"></i><i class="c0" style="left:17.95%"></i><i class="c0" style="left:19.1%"></i><i class="c0" style="left:20.25%"></i><i class="c0" style="left:21.4%"></i><i class="c1" style="left:42.4%"></i><i class="c1" style="left:43.55%"></i><i class="c1" style="left:44.7%"></i><i class="c1" style="left:45.85%"></i><i class="c1" style="left:47.0%"></i><i class="c2" style="left:78.8%"></i><i class="c2" style="left:79.95%"></i><i class="c2" style="left:81.1%"></i><i class="c2" style="left:82.25%"></i><i class="c2" style="left:83.4%"></i><i class="c3" style="left:97.98%"></i><i class="c3" style="left:24.99%"></i><i class="c3" style="left:60.32%"></i><i class="c3" style="left:2.35%"></i><i class="c3" style="left:93.29%"></i><i class="c3" style="left:34.47%"></i><i class="c3" style="left:85.67%"></i><i class="c3" style="left:0.13%"></i><i class="c3" style="left:65.29%"></i></div></div>
+<div class="lane"><span>Machine F</span><div aria-hidden="true"><i class="c0" style="left:19.5%"></i><i class="c0" style="left:20.65%"></i><i class="c0" style="left:21.8%"></i><i class="c0" style="left:22.95%"></i><i class="c0" style="left:24.1%"></i><i class="c1" style="left:45.1%"></i><i class="c1" style="left:46.25%"></i><i class="c1" style="left:47.4%"></i><i class="c1" style="left:48.55%"></i><i class="c1" style="left:49.7%"></i><i class="c2" style="left:81.5%"></i><i class="c2" style="left:82.65%"></i><i class="c2" style="left:83.8%"></i><i class="c2" style="left:84.95%"></i><i class="c2" style="left:86.1%"></i><i class="c3" style="left:93.22%"></i><i class="c3" style="left:53.88%"></i><i class="c3" style="left:66.56%"></i><i class="c3" style="left:42.51%"></i><i class="c3" style="left:90.9%"></i><i class="c3" style="left:97.81%"></i><i class="c3" style="left:41.69%"></i><i class="c3" style="left:79.5%"></i></div></div>
+<div class="lane"><span>Machine G</span><div aria-hidden="true"><i class="c1" style="left:47.8%"></i><i class="c1" style="left:48.95%"></i><i class="c1" style="left:50.1%"></i><i class="c1" style="left:51.25%"></i><i class="c1" style="left:52.4%"></i><i class="c2" style="left:84.2%"></i><i class="c2" style="left:85.35%"></i><i class="c2" style="left:86.5%"></i><i class="c2" style="left:87.65%"></i><i class="c2" style="left:88.8%"></i><i class="c3" style="left:4.69%"></i><i class="c3" style="left:5.1%"></i><i class="c3" style="left:81.07%"></i><i class="c3" style="left:10.67%"></i><i class="c3" style="left:34.38%"></i><i class="c3" style="left:36.91%"></i><i class="c3" style="left:46.28%"></i><i class="c3" style="left:10.39%"></i><i class="c3" style="left:37.14%"></i><i class="c3" style="left:17.11%"></i><i class="c3" style="left:56.15%"></i></div></div>
+<div class="lane"><span>Machine H</span><div aria-hidden="true"><i class="c1" style="left:50.5%"></i><i class="c1" style="left:51.65%"></i><i class="c1" style="left:52.8%"></i><i class="c1" style="left:53.95%"></i><i class="c1" style="left:55.1%"></i><i class="c2" style="left:86.9%"></i><i class="c2" style="left:88.05%"></i><i class="c2" style="left:89.2%"></i><i class="c2" style="left:90.35%"></i><i class="c2" style="left:91.5%"></i><i class="c3" style="left:9.65%"></i><i class="c3" style="left:95.99%"></i><i class="c3" style="left:97.42%"></i><i class="c3" style="left:75.88%"></i><i class="c3" style="left:36.21%"></i><i class="c3" style="left:84.39%"></i><i class="c3" style="left:63.31%"></i><i class="c3" style="left:29.97%"></i></div></div>
+
+<div class="panel-foot"><button type="button" class="button" data-on="Show the raw alarms" data-off="Find the cascades" hidden>Show the raw alarms</button><span class="note">Each mark is an alarm, each colour a cascade. Time runs left to right. Simulated data.</span></div>
+</div>
+<h2 id="the-problem">The problem</h2>
+<p>Some faults did more than stop one machine. A transition door would fail, for example, and production behind it came to a halt. The alarms were all logged, but nothing showed which ones came from the same fault.</p>
+<div class="numbers three">
+<div><div class="big orange">9.35M</div><p class="muted">alarms</p></div>
+<div><div class="big blue">75</div><p class="muted">machine controllers (PLCs)</p></div>
+<div><div class="big yellow">1 year</div><p class="muted">of plant data</p></div>
+</div>
+<h2 id="how-it-works">How it works</h2>
+<p>Alarms from one fault usually share two things: they happen close together, and their messages are about related parts. So I looked at both, then combined the answers.</p>
+<div class="flow">
+<div class="box">
+<strong>Alarm logs</strong><span>Cleaned and lined up in time</span></div>
+<div class="wires" aria-hidden="true"><i></i><i></i></div>
+<div class="pair"><div class="box bg-orange"><strong>When it happened</strong><span>Groups alarms that fire close together, with temporal DBSCAN</span></div><div class="box bg-blue"><strong>What it says</strong><span>Groups similar messages, with BERT, an autoencoder and HDBSCAN</span></div></div>
+<div class="wires" aria-hidden="true"><i></i><i></i></div>
+<div class="box bg-yellow"><strong>Combined into cascades</strong><span>PCA and MiniBatchKMeans</span></div>
+<div class="wires" aria-hidden="true"><i></i></div>
+<div class="box"><strong>Power BI dashboard</strong><span>For the maintenance engineers on site</span></div>
+</div>
+<h2 id="the-hard-parts">The hard parts</h2>
+<h3 id="the-timestamps-lost-their-milliseconds">The timestamps lost their milliseconds</h3>
+<p>Alarms a few milliseconds apart looked like they happened at once, which hid the order of a cascade. I found the rounding and kept the full precision.</p>
+<h3 id="one-setting-changed-everything">One setting changed everything</h3>
+<p>How many alarms make a group? On simulated data, asking for at least 3 found 45% of the alarms in a cascade. Asking for 7 found almost none. I tested a range of values to see how much the result depends on this choice.</p>
+<h3 id="some-machines-matched-by-chance">Some machines matched by chance</h3>
+<p>Two unrelated machines can raise alarms at the same moment. On simulated data, 97% of these false links joined machines that aren't next to each other. So the fix is to use the plant layout, and only link machines that are connected.</p>
+<h2 id="the-result">The result</h2>
+<p>It ran every day as a Docker app on the plant's offline servers. If a file failed, the app set it aside and carried on, and a stopped run could pick up where it left off.</p>
+<p>I checked the groups against faults the engineers already knew. They used the dashboard to review alarm groups and look into faults.</p>
+<blockquote>
+<p><strong>About the public version</strong></p>
+<p>The plant data is confidential, so the graph on this page and the code on GitHub use simulated alarms.</p>
+</blockquote>
+<p class="links"><a href="https://github.com/khan07t/error-cascading-recognition">See the code</a><a href="../../#projects">Back to all projects</a></p>
+</article>
+
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block side %}
+<div>
+<h1 class="name">{{ site.name }}</h1>
+<p class="role">{{ site.role }}</p>
+</div>
+<p class="muted intro">{{ site.intro }}</p>
+<nav aria-label="Sections">
+<a href="#projects">Projects</a>
+<a href="#experience">Experience</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="buttons">
+<a class="button" href="{{ site.cv }}" download>Download CV</a>
+<a class="button outline" href="{{ site.github }}">GitHub</a>
+</div>
+{% endblock %}
+{% block main %}
+<section class="numbers" aria-label="Key results">
+{% for n in site.numbers %}<div><div class="big">{{ n.value }}</div><p class="muted">{{ n.text }}</p></div>
+{% endfor %}</section>
+
+<section id="projects" class="projects" aria-label="Projects">
+{% for p in projects %}<article>
+{% if p.card_visual %}{% include "visuals/" ~ p.card_visual ~ ".html" %}{% elif p.image %}<img class="cover" src="{{ root }}{{ p.image }}" alt="{{ p.image_alt }}">{% endif %}
+<h2><a href="projects/{{ p.slug }}/">{{ p.title }}</a></h2>
+<p class="soft">{{ p.summary }}</p>
+<dl>
+<div><dt>Role</dt><dd>{{ p.role }}</dd></div>
+<div><dt>Built with</dt><dd>{{ p.built_with }}</dd></div>
+<div><dt>Outcome</dt><dd>{{ p.outcome }}</dd></div>
+</dl>
+<p class="links"><a href="projects/{{ p.slug }}/" aria-label="Read the story: {{ p.title }}">Read the story</a>{% if p.code %}<a href="{{ p.code }}" aria-label="See the code: {{ p.title }}">See the code</a>{% endif %}</p>
+</article>
+{% endfor %}</section>
+
+<section id="experience">
+<h2>Experience</h2>
+{% for e in site.experience %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3>{{ e.title }}</h3><p class="soft">{{ e.text }}</p></div></div>
+{% endfor %}</section>
+
+<section id="skills">
+<h2>Skills</h2>
+{% for s in site.skills %}<p class="soft"><strong>{{ s.name }}.</strong> {{ s.text }}</p>
+{% endfor %}</section>
+
+<section id="contact" class="contact">
+<h2>Get in touch</h2>
+<p class="soft">{{ site.availability }}</p>
+<p class="links"><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="{{ site.linkedin }}">LinkedIn</a><a href="{{ site.github }}">GitHub</a></p>
+</section>
+{% endblock %}

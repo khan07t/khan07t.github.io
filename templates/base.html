@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site.url }}/{{ path }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}/{{ path }}">
+<meta property="og:image" content="{{ site.url }}/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101B1E">
+<link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{ root }}assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}assets/style.css">
+<script src="{{ root }}assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<header class="side">
+{% block side %}{% endblock %}
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+{% if site.address %}<footer class="small"><a href="{{ root }}impressum/">Impressum</a></footer>{% endif %}
+</main>
+</div>
+</body>
+</html>

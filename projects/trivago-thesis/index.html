@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning hotel photos into traveller questions | Adnan Khan</title>
+<meta name="description" content="A pipeline that spots what is in a hotel photo, then writes the questions a solo traveller, couple or group would ask about it. 37 people tested it and gave 2,775 ratings, averaging 3.36 out of 5 for usefulness.">
+<link rel="canonical" href="https://khan07t.github.io/projects/trivago-thesis/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Turning hotel photos into traveller questions | Adnan Khan">
+<meta property="og:description" content="A pipeline that spots what is in a hotel photo, then writes the questions a solo traveller, couple or group would ask about it. 37 people tested it and gave 2,775 ratings, averaging 3.36 out of 5 for usefulness.">
+<meta property="og:url" content="https://khan07t.github.io/projects/trivago-thesis/">
+<meta property="og:image" content="https://khan07t.github.io/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101B1E">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<header class="side">
+
+<a class="back" href="../../#projects">Back to all projects</a>
+<div class="name small-name">Adnan Khan</div>
+<nav aria-label="On this page">
+<a href="#the-problem">The problem</a>
+<a href="#how-it-works">How it works</a>
+<a href="#what-people-thought">What people thought</a>
+<a href="#what-i-learned">What I learned</a>
+</nav>
+<div class="buttons"><a class="button" href="https://github.com/khan07t/MultiModal_Accommodation_Image_Query_Generation">See the code</a></div>
+
+</header>
+<main id="main">
+
+<article class="story">
+<h1>Turning hotel photos into traveller questions</h1>
+<p class="lead">Hotel photos show details that can decide a booking, but nobody points them out. I built a pipeline that finds them and writes the questions a traveller would want to ask.</p>
+<dl>
+<div><dt>Role</dt><dd>Master&#39;s thesis with trivago</dd></div>
+<div><dt>When</dt><dd>July to December 2025</dd></div>
+<div><dt>Built with</dt><dd>Python, BigQuery, OWL-ViT, Gemini on Vertex AI</dd></div>
+</dl>
+<div class="panel split" data-tabs>
+<figure><div class="photo"><img src="../../assets/kettle.jpg" width="640" height="640" alt="Hotel kitchen counter with cups, a steel kettle and a milk frother"><span class="found"><b>Kettle</b></span></div><figcaption class="note">Detected by OWL-ViT. Image: trivago N.V.</figcaption></figure>
+<div class="asks">
+<div class="tabs" hidden><span class="note" id="who">Who is travelling?</span><div role="group" aria-labelledby="who"><button type="button" class="button outline" aria-pressed="true">Solo</button><button type="button" class="button outline" aria-pressed="false">Couple</button><button type="button" class="button outline" aria-pressed="false">Family</button></div></div>
+<div data-panel><b>Solo</b><p>Is this stainless steel kettle efficient enough to boil just one cup of water quickly for my early morning coffee?</p><p>Does the kettle have an automatic shut-off feature so I can focus on getting ready for my day without watching it?</p><p>Is the interior of this metal kettle kept clean and free of limescale for a hygienic personal tea break?</p></div>
+<div data-panel><b>Couple</b><p>Does the kettle hold enough water to fill two large mugs simultaneously so my partner and I can enjoy breakfast together?</p><p>Is the boiling mechanism quiet enough that I can make tea early without waking my partner in the same room?</p><p>Is the kettle located near enough to outlets and the tea supplies (like the canister shown) to be convenient for two people moving around?</p></div>
+<div data-panel><b>Family</b><p>Is the capacity of this kettle large enough to prepare instant oatmeal or hot cocoa for the whole family at once, or will we need multiple batches?</p><p>Since the body is stainless steel, does the exterior get dangerously hot to the touch, which might be a safety concern for our children?</p><p>Is the lid easy to open for frequent refilling if we need to boil large amounts of water for a group meal?</p></div>
+</div>
+</div>
+<h2 id="the-problem">The problem</h2>
+<p>People scroll through dozens of photos per hotel. A real bathtub, a kettle or a TV you can stream on may be in there, but the page doesn't mention it. What matters also depends on who is travelling: a family thinks about safety, a couple about noise, a solo traveller about speed.</p>
+<h2 id="how-it-works">How it works</h2>
+<div class="steps">
+<div class="box bg-orange"><strong>1. Find it</strong><span>OWL-ViT looks for five amenities in the photo, with no training</span></div>
+<div class="box bg-blue"><strong>2. Crop it</strong><span>Each crop keeps 35% extra around it, so the model sees the context</span></div>
+<div class="box bg-yellow"><strong>3. Ask about it</strong><span>Gemini writes three questions for each type of traveller</span></div>
+</div>
+<div class="panel bars">
+<div><b class="chart-title">How well it finds each amenity</b><span class="note">F1 score on 1,531 hand-labelled images. 1.0 would be perfect.</span></div>
+<div class="bar"><span>TV</span><div><i style="width:79%"></i></div><strong>0.79</strong></div>
+<div class="bar"><span>Bathtub</span><div><i style="width:76%"></i></div><strong>0.76</strong></div>
+<div class="bar"><span>Hairdryer</span><div><i style="width:76%"></i></div><strong>0.76</strong></div>
+<div class="bar"><span>Kettle</span><div><i style="width:69%"></i></div><strong>0.69</strong></div>
+<div class="bar"><span>Mirror</span><div><i class="low" style="width:60%"></i></div><strong>0.60</strong></div>
+<span class="note">Mirrors were the weak spot, so I'd leave them out of a first launch.</span>
+</div>
+<h2 id="what-people-thought">What people thought</h2>
+<p>37 people rated 75 questions for usefulness, which gave me 2,775 ratings. The average was 3.36 out of 5.</p>
+<div class="panel">
+<b class="chart-title">Half of all ratings were a 4 or 5</b>
+<div class="columns"><div><strong>15%</strong><i style="height:91px"></i><span>1</span></div><div><strong>13%</strong><i style="height:78px"></i><span>2</span></div><div><strong>22%</strong><i style="height:133px"></i><span>3</span></div><div><strong>20%</strong><i class="good" style="height:118px"></i><span>4</span></div><div><strong>30%</strong><i class="good" style="height:179px"></i><span>5</span></div></div>
+<span class="note">Share of ratings from 1 (not useful) to 5 (very useful)</span>
+</div>
+<div class="pair wide">
+<div><b class="blue">Best rated, 4.08</b><p class="quote">Does the appliance look modern and in good, clean condition?</p></div>
+<div><b class="yellow">Worst rated, 2.19</b><p class="quote">Is this a "Frame" style TV that displays artwork when not in use?</p></div>
+</div>
+<h2 id="what-i-learned">What I learned</h2>
+<h3 id="short-prompts-found-more">Short prompts found more</h3>
+<p>I tested longer, more detailed descriptions too, and they never helped the detector. For most amenities a word or two, like "tv" or "electric kettle", worked best.</p>
+<h3 id="good-questions-stay-close-to-the-photo">Good questions stay close to the photo</h3>
+<p>People liked questions about things they could see or would really use. Questions that guessed at details scored lowest.</p>
+<h3 id="it-could-work-as-a-product">It could work as a product</h3>
+<p>Two thirds of the participants said they'd find this useful on a booking site. It hasn't been tested live. My next step would be an A/B test on listing pages, measuring how often people click through to book.</p>
+<p class="links"><a href="https://github.com/khan07t/MultiModal_Accommodation_Image_Query_Generation">See the code</a><a href="../../#projects">Back to all projects</a></p>
+</article>
+
+
+</main>
+</div>
+</body>
+</html>
