@@ -33,3 +33,10 @@ const mark = () => {
   links.forEach((a, i) => (i === current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
 };
 if (links.length) { addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark); mark(); }
+
+// The skyline layers move at different speeds while scrolling
+const hero = document.querySelector(".hero");
+if (hero && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const move = () => { if (scrollY < hero.offsetHeight) hero.style.setProperty("--scroll", scrollY); };
+  addEventListener("scroll", () => requestAnimationFrame(move), { passive: true });
+}

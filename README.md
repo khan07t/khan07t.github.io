@@ -41,4 +41,4 @@ Text here. Every line that starts with ## shows up in the side menu.
 
 3. Run `python build.py`, then commit and push.
 
-To swap the CV, replace `Adnan_Khan_CV.pdf`. The font is Schibsted Grotesk, under the Open Font License.
+To swap the CV, replace `Adnan_Khan_CV.pdf`. The font is Space Grotesk, under the Open Font License.

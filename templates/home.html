@@ -1,20 +1,27 @@
 {% extends "base.html" %}
-{% block side %}
-<div>
-<h1 class="name">{{ site.name }}</h1>
+{% block top %}
+<div class="hero">
+{% include "visuals/koeln.html" %}
+<div class="hero-text">
+<h1>{{ site.name }}</h1>
 <p class="role">{{ site.role }}</p>
+<p class="hero-intro">{{ site.intro }}</p>
+<p class="open">{{ site.open_to }}</p>
+<div class="buttons">
+<a class="button" href="{{ site.cv }}" download>Download CV</a>
+<a class="button outline" href="{{ site.linkedin }}">LinkedIn</a>
+<a class="button outline" href="{{ site.github }}">GitHub</a>
 </div>
-<p class="muted intro">{{ site.intro }}</p>
+</div>
+</div>
+{% endblock %}
+{% block side %}
 <nav aria-label="Sections">
 <a href="#projects">Projects</a>
 <a href="#experience">Experience</a>
 <a href="#skills">Skills</a>
 <a href="#contact">Contact</a>
 </nav>
-<div class="buttons">
-<a class="button" href="{{ site.cv }}" download>Download CV</a>
-<a class="button outline" href="{{ site.github }}">GitHub</a>
-</div>
 {% endblock %}
 {% block main %}
 <section class="numbers" aria-label="Key results">
@@ -42,8 +49,10 @@
 
 <section id="skills">
 <h2>Skills</h2>
-{% for s in site.skills %}<p class="soft"><strong>{{ s.name }}.</strong> {{ s.text }}</p>
-{% endfor %}</section>
+<dl class="skills">
+{% for s in site.skills %}<div><dt>{{ s.name }}</dt><dd>{{ s.text }}</dd></div>
+{% endfor %}</dl>
+</section>
 
 <section id="contact" class="contact">
 <h2>Get in touch</h2>

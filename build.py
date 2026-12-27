@@ -14,6 +14,8 @@ import yaml
 from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup
 
+from scene import scene
+
 HERE = Path(__file__).parent
 env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=True)
 
@@ -78,7 +80,7 @@ def write(path, template, **values):
 def main():
     site = yaml.safe_load((HERE / "content/site.yaml").read_text(encoding="utf-8"))
     projects = sorted(map(read_project, (HERE / "content/projects").glob("*.md")), key=lambda p: p["order"])
-    shared = {"site": site, "dots": alarm_dots(), "lanes": alarm_lanes()}
+    shared = {"site": site, "dots": alarm_dots(), "lanes": alarm_lanes(), "scene": scene()}
 
     for folder in ("projects", "impressum"):
         shutil.rmtree(HERE / folder, ignore_errors=True)

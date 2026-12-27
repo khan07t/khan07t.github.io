@@ -1,0 +1,11 @@
+<div class="scene" aria-hidden="true">
+<svg class="layer l1" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax meet">
+{% for x, y, s, o in scene.stars %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ s }}" fill="#E6EEEC" opacity="{{ o }}"/>{% endfor %}
+{% for name, pts in scene.cascades %}<g class="cascade {{ name }}"><polyline points="{% for x, y in pts %}{{ x }},{{ y }} {% endfor %}"/>{% for x, y in pts %}<circle cx="{{ x }}" cy="{{ y }}" r="4"/>{% endfor %}</g>{% endfor %}
+</svg>
+<svg class="layer l2" viewBox="0 0 1600 460"><path d="{{ scene.ridges[0] }}" fill="#4A4A4C"/></svg>
+<svg class="layer l3" viewBox="0 0 1600 460"><path d="{{ scene.ridges[1] }}" fill="#2F4146"/></svg>
+<svg class="layer l4" viewBox="0 0 1600 460"><path d="{{ scene.landmarks }}" fill="#1B2E33"/><path d="{{ scene.houses }}" fill="#16272B"/>{% for x, y, o in scene.lights %}<rect x="{{ x }}" y="{{ y }}" width="2.4" height="3.4" fill="#EBD488" opacity="{{ o }}"/>{% endfor %}<rect y="371" width="1600" height="89" fill="#13222A"/></svg>
+<svg class="layer l5" viewBox="0 0 1600 460"><path d="{{ scene.arches }}" fill="none" stroke="#0B1416" stroke-width="2"/><path d="{{ scene.deck }}" fill="#0B1416"/>{% for x, y, w, o in scene.ripples %}<rect x="{{ x }}" y="{{ y }}" width="{{ w }}" height="1.6" rx=".8" fill="{{ '#FF9D73' if loop.index % 3 else '#8CCBEA' }}" opacity="{{ o }}"/>{% endfor %}</svg>
+<div class="shore"></div>
+</div>

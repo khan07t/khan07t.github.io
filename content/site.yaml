@@ -6,6 +6,7 @@ email: khan.adnan770@gmail.com
 linkedin: https://www.linkedin.com/in/adnan-khan-182380149/
 github: https://github.com/khan07t
 cv: Adnan_Khan_CV.pdf
+open_to: Open to roles across NRW or fully remote
 availability: I'm in Köln and open to roles across NRW or fully remote.
 
 # Fill this in to add an Impressum page and a link to it on every page.
@@ -30,6 +31,13 @@ experience:
     text: Hochschule Emden/Leer, specialising in data analytics.
 
 skills:
-  - {name: Analysis and models, text: "Python, SQL, pandas, scikit-learn, PyTorch, computer vision, NLP, clustering"}
+  - {name: Programming, text: "Python, SQL, pandas, NumPy, scikit-learn, PyTorch"}
+  - {name: Machine learning, text: "Computer vision, NLP, clustering, time series, feature engineering, model evaluation"}
+  - {name: Generative AI, text: "Gemini on Vertex AI, LLM evaluation, prompt design"}
   - {name: Dashboards, text: "Looker, LookML, Looker Studio, Power BI"}
-  - {name: Data and deployment, text: "BigQuery, Spark, Docker, Vertex AI, Git"}
+  - {name: Data and cloud, text: "BigQuery, GCS, Apache Spark, REST APIs"}
+  - {name: Deployment, text: "Docker, Kubernetes, Git, reproducible pipelines"}
+  - {name: Data quality, text: "Labelling guidelines, annotation QA, Label Studio, sampling"}
+  - {name: Automation, text: "UiPath, Orchestrator, process design"}
+  - {name: AI coding tools, text: "Claude Code, Codex, GitHub Copilot, MCP"}
+  - {name: Languages, text: "English C1, German A2, Hindi native"}
