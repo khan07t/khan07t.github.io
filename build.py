@@ -4,6 +4,7 @@ Reads content/site.yaml and content/projects/*.md, writes index.html,
 projects/<name>/index.html and 404.html.
 """
 
+import hashlib
 import math
 import re
 import shutil
@@ -18,6 +19,8 @@ from scene import scene
 
 HERE = Path(__file__).parent
 env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=True)
+# A short code from the file's content, so browsers fetch style and script again after a change
+env.filters["fresh"] = lambda name: f"{name}?v={hashlib.sha256((HERE / name).read_bytes().replace(b'\r\n', b'\n')).hexdigest()[:8]}"
 # Places a tool around its skill: an angle in degrees becomes a spot in percent
 env.filters["spot"] = lambda deg: (round(50 + 39 * math.cos(math.radians(deg)), 1), round(50 + 37 * math.sin(math.radians(deg)), 1))
 
