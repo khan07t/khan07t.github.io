@@ -17,8 +17,8 @@
 <nav aria-label="Sections">
 <a href="#about">About me</a>
 <a href="#what-i-do">What I do</a>
-<a href="#experience">Experience</a>
 <a href="#projects">Projects</a>
+<a href="#experience">Experience</a>
 <a href="#how-i-work">How I work</a>
 <a href="#skills">Skills</a>
 <a href="#contact">Contact</a>
@@ -35,25 +35,19 @@
 </section>
 
 <section id="what-i-do">
-<header class="chapter"><h2>What I can do for you</h2>
-<ol>{% for t, i in [("Find patterns", "patterns"), ("Build models", "models"), ("Automate", "automate"), ("Dashboards", "dashboards")] %}<li><a href="#{{ i }}" data-name="{{ t }}">{{ t }}</a></li>{% endfor %}</ol></header>
-<div class="offers">
-{% for o in site.offers %}<div class="offer reveal" id="{{ o.id }}">
+<header class="chapter"><h2>What I can do for you</h2></header>
+<div class="stage" data-stage>
+{% for o in site.offers[:3] %}<div class="act" id="{{ o.id }}">
+<div class="act-card"><span class="act-icon">{% include "icons/" ~ o.icon ~ ".html" %}</span><div><h3><button type="button">{{ o.title }}</button></h3><p>{{ o.text }}</p></div></div>
+{% include "visuals/" ~ o.visual ~ ".html" %}
+</div>
+{% endfor %}</div>
+{% for o in site.offers[3:] %}<div class="offer reveal" id="{{ o.id }}">
 <h3>{{ o.title }}</h3>
 <p class="soft">{{ o.text }}</p>
 {% include "visuals/" ~ o.visual ~ ".html" %}
-{% if o.link %}<p class="links"><a href="{{ o.link.to }}">{{ o.link.text }}</a></p>{% endif %}
 </div>
-{% endfor %}</div>
-</section>
-
-<section id="experience">
-<header class="chapter"><h2>Experience</h2></header>
-{% for e in site.experience %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3><span class="post">{{ e.role }}</span><span class="firm">{{ e.company }}</span></h3><p class="soft">{{ e.text }}</p></div></div>
-{% endfor %}<h3 class="sub">Education</h3>
-{% for e in site.education %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3><span class="post">{{ e.role }}</span><span class="firm">{{ e.company }}</span></h3><p class="soft">{{ e.text }}</p></div></div>
-{% endfor %}<p class="links"><a href="{{ site.cv }}" target="_blank" rel="noopener">The full details are in my CV</a></p>
-</section>
+{% endfor %}</section>
 
 <section id="projects" class="projects" aria-labelledby="projects-title">
 <header class="chapter"><h2 id="projects-title">Projects, start to finish</h2>
@@ -70,6 +64,14 @@
 <p class="links"><a href="projects/{{ p.slug }}/" aria-label="Read the story: {{ p.title }}">Read the story</a>{% if p.code %}<a href="{{ p.code }}" aria-label="See the code: {{ p.title }}">See the code</a>{% endif %}</p>
 </article>
 {% endfor %}</section>
+
+<section id="experience">
+<header class="chapter"><h2>Experience</h2></header>
+{% for e in site.experience %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3><span class="post">{{ e.role }}</span><span class="firm">{{ e.company }}</span></h3><p class="soft">{{ e.text }}</p></div></div>
+{% endfor %}<h3 class="sub">Education</h3>
+{% for e in site.education %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3><span class="post">{{ e.role }}</span><span class="firm">{{ e.company }}</span></h3><p class="soft">{{ e.text }}</p></div></div>
+{% endfor %}<p class="links"><a href="{{ site.cv }}" target="_blank" rel="noopener">The full details are in my CV</a></p>
+</section>
 
 <section id="how-i-work">
 <header class="chapter"><h2>How I work</h2></header>

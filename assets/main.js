@@ -42,7 +42,7 @@ const run = (box, seconds, draw) => {
     frame = requestAnimationFrame(tick);
   };
   new IntersectionObserver(([seen]) => {
-    cancelAnimationFrame(frame); before = undefined;
+    cancelAnimationFrame(frame); before = undefined; clock = 0;
     if (seen.isIntersecting) frame = requestAnimationFrame(tick);
   }, { threshold: 0.25 }).observe(box);
 };
@@ -100,6 +100,78 @@ document.querySelectorAll(".loop").forEach((box) => {
       parts.forEach((p, i) => p.classList.toggle("on", i === stage));
     });
   });
+});
+
+// The bot: the step it is on lights up, the first check goes to a person, the second one passes
+document.querySelectorAll(".flow-card").forEach((box) => {
+  if (calmly) return;
+  const steps = [["doc"], ["bot"], ["gate", "no"], ["human"], ["bot"], ["gate", "yes"], ["bank"]];
+  const STAY = 0.7, GO = 0.6;
+  const views = [...box.querySelectorAll("[data-flow]")].map((svg) => ({ svg, token: svg.querySelector(".token"), hops: [...svg.querySelectorAll(".hop")] }));
+  run(box, steps.length * (STAY + GO) + 0.8, (t) => {
+    const n = Math.min(steps.length - 1, Math.floor(t / (STAY + GO))), k = ease((t - n * (STAY + GO) - STAY) / GO);
+    views.forEach(({ svg, token, hops }) => {
+      const hop = hops[Math.min(n, hops.length - 1)];
+      const p = hop.getPointAtLength(hop.getTotalLength() * (n < hops.length ? k : 1));
+      token.setAttribute("cx", p.x); token.setAttribute("cy", p.y);
+      svg.querySelectorAll("[data-k]").forEach((e) => e.classList.toggle("on", e.dataset.k === steps[n][0]));
+      ["yes", "no"].forEach((w) => svg.querySelector("." + w).classList.toggle("on", steps[n][1] === w));
+    });
+  });
+});
+
+// One stage, three acts. They take turns until somebody picks one
+document.querySelectorAll("[data-stage]").forEach((stage) => {
+  const acts = [...stage.children];
+  const buttons = acts.map((a) => a.querySelector("h3 button"));
+  const times = [11200, 17500, 9900];
+  let current = 0, timer, held = calmly, here = false;
+  const show = (n) => {
+    clearTimeout(timer);
+    current = n;
+    acts.forEach((a, i) => { a.classList.toggle("on", i === n); a.style.setProperty("--time", times[i] + "ms"); });
+    buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === n));
+    stage.classList.toggle("held", held);
+    if (!held && here) timer = setTimeout(() => show((n + 1) % acts.length), times[n]);
+  };
+  buttons.forEach((b, i) => b.addEventListener("click", () => { held = true; show(i); }));
+  stage.classList.add("live");
+  show(0);
+  new IntersectionObserver(([seen]) => { here = seen.isIntersecting; stage.classList.toggle("here", here); if (!held) show(current); }, { threshold: 0.3 }).observe(stage);
+});
+
+// The dashboard: three comments pop up, then the board turns over
+document.querySelectorAll("[data-flip]").forEach((board) => {
+  const buttons = [...board.querySelectorAll(".tabs button")], panels = [...board.querySelectorAll("[data-panel]")];
+  let page = 0, timers = [], here = false;
+  const wait = (ms, what) => timers.push(setTimeout(what, ms));
+  const comments = (upTo) => panels[page].querySelectorAll("[data-c]").forEach((e) => e.classList.toggle("on", e.dataset.c <= upTo));
+  const show = (n) => {
+    page = n;
+    panels.forEach((p, i) => { p.inert = i !== n; p.classList.toggle("away", i !== n); });
+    buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === n));
+    comments(calmly ? 3 : 0);
+  };
+  const play = () => {
+    timers.forEach(clearTimeout); timers = [];
+    if (calmly || !here) return;
+    [1, 2, 3].forEach((c) => wait(c * 1500 - 500, () => comments(c)));
+    wait(10000, () => turn(1 - page));
+  };
+  const turn = (n) => {
+    timers.forEach(clearTimeout); timers = [];
+    if (calmly) return show(n);
+    const side = n > page ? 1 : -1;
+    board.animate([{ transform: "none" }, { transform: `rotateY(${90 * side}deg)` }], { duration: 330, easing: "ease-in", fill: "forwards" }).finished.then((first) => {
+      show(n);
+      board.animate([{ transform: `rotateY(${-90 * side}deg)` }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.2, .8, .3, 1.15)" });
+      first.cancel(); play();
+    });
+  };
+  buttons.forEach((b, i) => b.addEventListener("click", () => { if (i !== page) turn(i); }));
+  board.classList.add("live");
+  show(0);
+  new IntersectionObserver(([seen]) => { if (seen.isIntersecting === here) return; here = seen.isIntersecting; if (here) comments(0); play(); }, { threshold: 0.45 }).observe(board);
 });
 
 // Skills: point at one, or let them pass by on their own

@@ -26,21 +26,23 @@ availability: Have messy data, a slow process or a model nobody quite trusts? I'
 # Example: address: ["Street 1", "50667 Köln", "Germany"]
 address: []
 
-# The four cards under the skyline. "visual" is a file in templates/visuals/.
+# The first three take turns on one stage, the last one stands alone. "visual" is a file in templates/visuals/.
 offers:
   - id: patterns
     title: Find patterns in data
     text: I find what keeps repeating, and check that it's real.
     visual: offer-patterns
-    link: {text: See a real example, to: projects/volkswagen/}
+    icon: chart-column
   - id: models
     title: Build models, end to end
     text: From messy data to a model people use, one stage at a time.
     visual: offer-models
+    icon: brain
   - id: automate
     title: Automate processes
     text: Bots take the repeated steps. People keep the tricky ones.
     visual: offer-automation
+    icon: bot
   - id: dashboards
     title: Build dashboards that answer questions
     text: The numbers that matter, on one page.

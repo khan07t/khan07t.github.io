@@ -76,7 +76,7 @@ STAGES = [("Collect", collect, "Photos, logs or text"), ("Clean", clean, "Fix wh
           ("Test", test, "Good enough?"), ("Deliver", deliver, "A tool people use")]
 
 
-def circuit(cls, w, h, cx, cy, rx, ry, k, stops, again):
+def circuit(cls, w, h, cx, cy, rx, ry, k, stops, again, size=1):
     """Five platforms on a track that goes round, with a way back from Test to Train"""
     cubes = [box(-20, -8, 4, 15, 15, 15, GREY) + box(4, -20, 0, 13, 13, 13, WARM) + box(2, 6, 0, 16, 16, 16, GREY), box(-13, -13, 0, 28, 28, 28, BLUE), box(-13, -13, 0, 28, 28, 28, WARM)]
     out = (f'<ellipse class="bed low" cx="{cx}" cy="{cy + 9}" rx="{rx}" ry="{ry}"/><ellipse class="bed" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/><ellipse class="belt" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/>'
@@ -86,59 +86,51 @@ def circuit(cls, w, h, cx, cy, rx, ry, k, stops, again):
         name, make, _ = STAGES[i]
         wide = len(name) * 8.4 + 46
         out += (f'<g class="stop" data-n="{i}"><g class="lift"><g transform="translate({x - 110 * k:.1f} {y - 118 * k:.1f}) scale({k})">{make()}</g></g>'
-                f'<g class="tag" transform="translate({x} {y + 70 * k + 14:.0f})"><rect x="{-wide / 2:.1f}" y="-15" width="{wide:.1f}" height="30" rx="15"/><text x="{-wide / 2 + 16:.1f}" y="5.500"><tspan class="nr">{i + 1}</tspan><tspan dx="8">{name}</tspan></text></g></g>')
+                f'<g class="tag" transform="translate({x} {y + 70 * k + 14 * size:.0f}) scale({size})"><rect x="{-wide / 2:.1f}" y="-15" width="{wide:.1f}" height="30" rx="15"/><text x="{-wide / 2 + 16:.1f}" y="5.500"><tspan class="nr">{i + 1}</tspan><tspan dx="8">{name}</tspan></text></g></g>')
     return (f'<svg class="{cls}" viewBox="0 0 {w} {h}" data-ring="{cx},{cy},{rx},{ry}" data-stops="{",".join(map(str, stops))}" role="img" aria-label="A loop of five stages: collect, clean, train, test and deliver. If the test is not good enough it goes back to training. New data starts the loop again.">'
             f'<defs><marker id="{cls}-tip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#F0743F"/></marker></defs>{out}</svg>')
 
 
 def pipeline():
-    wide = circuit("ring-wide", 780, 486, 390, 246, 282, 142, .82, (170, 235, 305, 370, 450), "M606 292C520 312 446 236 486 150")
-    tall = circuit("ring-tall", 360, 590, 180, 292, 112, 206, .62, (216, 288, 360, 432, 504), "M190 446C150 400 176 338 232 322")
+    mid = circuit("ring-mid", 470, 344, 235, 176, 165, 98, .5, (170, 235, 305, 370, 450), "M361 208C311 222 268 169 291 112", .88)
+    mini = circuit("ring-mini", 216, 334, 108, 164, 68, 112, .4, (216, 288, 360, 432, 504), "M114 246C88 221 104 190 138 181", .78)
     says = "|".join(t for _, _, t in STAGES)
-    return f'<div class="light loop" data-says="{says}">{wide}{tall}<p class="now" aria-hidden="true"><strong>End to end</strong><span>From raw data to a working tool</span></p></div>\n'
+    return f'<div class="light loop" data-says="{says}"><p class="line">End to end, from raw data to a tool people use</p><div class="orbit">{mid}{mini}<p class="now" aria-hidden="true"><strong>End to end</strong><span>Five stages, one loop</span></p></div></div>\n'
 
 
 def icon(name):
     return "{% include 'icons/" + name + ".html' %}"
 
 
+def flow_art(cls, w, h, spots, wires, start, hops, notes, beside=False):
+    """The flow with an icon for every step. "hops" are the ways the token takes"""
+    names = {"doc": ("file-text", "Application", ""), "bot": ("shield-check", "Bot checks", ""), "bank": ("landmark", "Opened", "done"), "human": ("user-round", "Person", "human")}
+    out = "".join(f'<path d="{d}" class="wire" marker-end="url(#{cls}-tip)"/>' for d in wires)
+    out += "".join(f'<text class="say {t.lower()}" x="{x}" y="{y}">{t}</text>' for x, y, t in notes)
+    out += "".join(f'<path class="hop" d="{d}"/>' for d in hops) + '<circle class="token" r="7"/>'
+    if start:
+        out += f'<g class="end go"><circle cx="{start[0]}" cy="{start[1]}" r="16"/><svg x="{start[0] - 7}" y="{start[1] - 7}" width="14" height="14">{icon("play")}</svg></g>'
+    for key, (x, y) in spots.items():
+        if key == "gate":
+            out += f'<g class="gate" data-k="gate"><path d="M{x} {y - 36}L{x + 36} {y}L{x} {y + 36}L{x - 36} {y}Z"/><text x="{x}" y="{y + 5}" text-anchor="middle">OK?</text></g>'
+            continue
+        name, label, kind = names[key]
+        text = f'x="{x + 36}" y="{y + 5}"' if beside and key != "human" else f'x="{x}" y="{y + 46}" text-anchor="middle"'
+        out += f'<g class="node {kind}" data-k="{key}"><g class="lift"><rect class="tile" x="{x - 27}" y="{y - 27}" width="54" height="54" rx="16"/><svg x="{x - 13}" y="{y - 13}" width="26" height="26">{icon(name)}</svg></g><text {text}>{label}</text></g>'
+    return (f'<svg class="{cls}" data-flow viewBox="0 0 {w} {h}" role="img" aria-label="Flow: a bot checks each new application. If all is good the account opens, if not a person decides and the checks run again.">'
+            f'<defs><marker id="{cls}-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9DB2CC"/></marker></defs>{out}</svg>')
+
+
 def flow():
-    """The same flow twice: across for wide screens, down for phones"""
-    def node(x, y, w, name, label, kind=""):
-        words = "".join(f'<tspan x="{x + 50}" dy="{0 if i == 0 else 17}">{t}</tspan>' for i, t in enumerate(label.split("|")))
-        top = y + (34 if "|" not in label else 26)
-        return (f'<g class="node {kind}"><rect x="{x}" y="{y}" width="{w}" height="58" rx="14"/><rect class="tile" x="{x + 10}" y="{y + 13}" width="32" height="32" rx="9"/>'
-                f'<svg x="{x + 17}" y="{y + 20}" width="18" height="18">{icon(name)}</svg><text x="{x + 50}" y="{top}">{words}</text></g>')
-
-    def gate(x, y):
-        return f'<g class="gate"><path d="M{x} {y - 48}L{x + 54} {y}L{x} {y + 48}L{x - 54} {y}Z"/><text x="{x}" y="{y + 5}" text-anchor="middle">All good?</text></g>'
-
-    def end(x, y, name, kind):
-        return f'<g class="end {kind}"><circle cx="{x}" cy="{y}" r="22"/><svg x="{x - 9}" y="{y - 9}" width="18" height="18">{icon(name)}</svg></g>'
-
-    def draw(cls, w, h, wires, main, side, shapes, notes):
-        dots = (f'<circle class="token" r="6" fill="#3E7BE0"><animateMotion dur="7s" repeatCount="indefinite" path="{main}"/></circle>'
-                f'<circle class="token" r="6" fill="#FF8A5C"><animateMotion dur="9s" begin="2s" repeatCount="indefinite" path="{side}"/></circle>')
-        lines = "".join(f'<path d="{d}" class="wire" marker-end="url(#{cls}-tip)"/>' for d in wires)
-        said = "".join(f'<text class="say" x="{x}" y="{y}">{t}</text>' for x, y, t in notes)
-        return (f'<svg class="{cls}" viewBox="0 0 {w} {h}" role="img" aria-label="Flow: a new application is read, a bot runs the checks. If all is good the account opens, if not a person looks at it and the checks run again.">'
-                f'<defs><marker id="{cls}-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9DB2CC"/></marker></defs>{lines}{said}{dots}{shapes}</svg>')
-
-    Y = 92
-    wide = draw("across", 780, 262,
-                [f"M52 {Y}H78", f"M222 {Y}H248", f"M384 {Y}H414", f"M524 {Y}H556", f"M698 {Y}H722", f"M470 {Y + 48}V203H390", "M316 176V126"],
-                f"M30 {Y}H750", f"M30 {Y}H470V204H316V{Y}H750",
-                end(28, Y, "play", "go") + node(80, Y - 29, 142, "file-text", "New|application") + node(250, Y - 29, 134, "shield-check", "Bot runs|the checks") + gate(470, Y) + node(558, Y - 29, 140, "landmark", "Account|opened", "done") + end(746, Y, "check", "stop") + node(246, 176, 142, "user-round", "A person|decides", "human"),
-                [(528, Y - 10, "Yes"), (480, Y + 72, "No")])
-    X = 116
-    tall = draw("down", 330, 540,
-                [f"M{X} 52V80", f"M{X} 140V170", f"M{X} 230V260", f"M{X} 360V396", f"M{X} 456V486", f"M{X + 54} 310H198", "M262 281V201H190"],
-                f"M{X} 30V510", f"M{X} 30V310H262V201H{X}V510",
-                end(X, 30, "play", "go") + node(44, 82, 144, "file-text", "New|application") + node(44, 172, 144, "shield-check", "Bot runs|the checks") + gate(X, 310) + node(44, 398, 144, "landmark", "Account|opened", "done") + end(X, 510, "check", "stop") + node(200, 281, 126, "user-round", "A person|decides", "human"),
-                [(X + 10, 382, "Yes"), (X + 58, 298, "No")])
-    return f'''<div class="light">
-{wide}
-{tall}
+    mid = flow_art("flow-mid", 470, 236, {"doc": (84, 64), "bot": (190, 64), "gate": (296, 64), "bank": (410, 64), "human": (190, 176)},
+                   ["M36 64H52", "M112 64H158", "M218 64H252", "M332 64H378", "M296 100V176H222", "M190 146V118"], (20, 64),
+                   ["M84 64H190", "M190 64H296", "M296 64V176H190", "M190 176V64", "M190 64H296", "M296 64H410"], [(346, 54, "Yes"), (306, 126, "No")])
+    mini = flow_art("flow-mini", 216, 330, {"doc": (42, 40), "bot": (42, 122), "gate": (42, 208), "bank": (42, 294), "human": (180, 208)},
+                    ["M42 68V92", "M42 150V168", "M42 246V262", "M80 208H150", "M180 178V122H158"], None,
+                    ["M42 40V122", "M42 122V208", "M42 208H180", "M180 208V122H160", "M42 122V208", "M42 208V294"], [(52, 258, "Yes"), (92, 198, "No")], True)
+    return f'''<div class="light flow-card"><p class="line">Opening an account, done by a bot</p>
+{mid}
+{mini}
 <div class="wins"><div><s>about 20 hours</s><strong>under 8 minutes</strong><span>of work in one process</span></div><div><s>about 120</s><strong>about 1,000</strong><span>applications a day</span></div></div>
 </div>
 '''
@@ -161,26 +153,31 @@ def dashboard():
         ("Low priority", "312,400", "313,500", "\u22121,100", "5.93M", (84, 12, 4), [("D1", 188300, 189900), ("D2", 71900, 70850), ("D3", 52200, 52750)],
          [("Hotel 07", "D1", 96, 22), ("Hotel 08", "D2", 81, 40), ("Hotel 09", "D1", 64, 64), ("Hotel 10", "D3", 52, 71), ("Hotel 11", "D2", 33, 30), ("Hotel 12", "D3", 12, 58)]),
     ]
-    out = '<div class="light board" data-tabs>\n<div class="board-head"><div><strong>Partner Image Inventory</strong></div><div class="tabs" hidden><div role="group" aria-label="Priority of the hotels">'
+    notes = [(("Growing", "305 more hotels than last week."), ("One big source", "Partners send 78% of all images."), ("Look here first", "Hotel 06 lost 306 images.")),
+             (("Shrinking", "1,100 fewer hotels than last week."), ("The reason", "Tier D1 alone is down 1,600."), ("Look here first", "Hotel 12 lost 46 of its 58 images."))]
+    out = '<div class="flip"><div class="light board" data-flip>\n<div class="board-head"><div><strong>Partner Image Inventory</strong></div><div class="tabs"><div role="group" aria-label="Priority of the hotels">'
     out += "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}">{v[0]}</button>' for i, v in enumerate(views)) + "</div></div></div>\n"
-    for name, now, last, change, images, src, seg, rows in views:
+    for page, (name, now, last, change, images, src, seg, rows) in enumerate(views):
+        second = ' data-c="2"'
         top = max(max(a, b) for _, a, b in seg)
         most = max(r[2] for r in rows)
-        bars = "".join(f'<div class="seg"><span>{n}</span><div><i style="width:{a / top * 100:.1f}%;background:{BLUES}"></i><i style="width:{b / top * 100:.1f}%;background:{ORANGE}"></i></div><b>{a:,}</b></div>' for n, a, b in seg)
+        bars = "".join(f'<div class="seg"{second if page and n == "D1" else ""}><span>{n}</span><div><i style="width:{a / top * 100:.1f}%;background:{BLUES}"></i><i style="width:{b / top * 100:.1f}%;background:{ORANGE}"></i></div><b>{a:,}</b></div>' for n, a, b in seg)
         table = ""
         for h, s, a, b in rows:
             d = a - b
-            table += f'<tr><td>{h}</td><td class="opt">{s}</td><td><div class="meter"><i style="width:{a / most * 58:.0f}%"></i>{a}</div></td><td class="n opt">{b}</td><td class="n"><span class="{"up" if d > 0 else "down" if d < 0 else "flat"}">{"+" if d > 0 else "\u2212" if d < 0 else ""}{abs(d)}</span></td></tr>\n'
+            last_row = ' data-c="3"' if h == rows[-1][0] else ''
+            table += f'<tr{last_row}><td>{h}</td><td class="opt">{s}</td><td><div class="meter"><i style="width:{a / most * 58:.0f}%"></i>{a}</div></td><td class="n opt">{b}</td><td class="n"><span class="{"up" if d > 0 else "down" if d < 0 else "flat"}">{"+" if d > 0 else "\u2212" if d < 0 else ""}{abs(d)}</span></td></tr>\n'
         out += f'''<div data-panel><b class="which">{name}</b>
-<div class="figures"><div class="f1"><strong>{now}</strong><span>Hotels this week</span></div><div class="f2"><strong>{last}</strong><span>Last week</span></div><div><strong>{change}</strong><span>Change</span></div><div class="f4"><strong>{images}</strong><span>Active images</span></div></div>
+<div class="figures"><div class="f1"><strong>{now}</strong><span>Hotels this week</span></div><div class="f2"><strong>{last}</strong><span>Last week</span></div><div data-c="1"><strong>{change}</strong><span>Change</span></div><div class="f4"><strong>{images}</strong><span>Active images</span></div></div>
 <div class="charts">
-<div><h4>Images by source</h4><div class="donut">{ring(list(zip(src, (BLUES, ORANGE, YELLOW))))}<ul><li style="--c:{BLUES}">Partner <b>{src[0]}%</b></li><li style="--c:{ORANGE}">Hotelier <b>{src[1]}%</b></li><li style="--c:{YELLOW}">Own <b>{src[2]}%</b></li></ul></div>
+<div><h4>Images by source</h4><div class="donut"{"" if page else second}>{ring(list(zip(src, (BLUES, ORANGE, YELLOW))))}<ul><li style="--c:{BLUES}">Partner <b>{src[0]}%</b></li><li style="--c:{ORANGE}">Hotelier <b>{src[1]}%</b></li><li style="--c:{YELLOW}">Own <b>{src[2]}%</b></li></ul></div>
 <h4>Hotels by tier</h4>{bars}<p class="legend"><span style="--c:{BLUES}">This week</span><span style="--c:{ORANGE}">Last week</span></p></div>
 <div><h4>Biggest changes</h4><table><thead><tr><th>Hotel</th><th class="opt">Tier</th><th>Images</th><th class="n opt">Before</th><th class="n">Change</th></tr></thead><tbody>
 {table}</tbody></table></div>
-</div></div>
+</div>
+<ol class="notes">{"".join(f'<li data-c="{i + 1}"><b>{i + 1}</b><div><strong>{t}</strong>{x}</div></li>' for i, (t, x) in enumerate(notes[page]))}</ol></div>
 '''
-    return out + "</div>\n"
+    return out + "</div></div>\n"
 
 
 def patterns():
@@ -214,7 +211,7 @@ def patterns():
     steps = "".join(f'<li><button type="button"{" aria-current=step" if i == 2 else ""}><b>{i + 1}</b><span>{t}</span></button></li>' for i, t in enumerate(('Messy<span class="opt"> data</span>', "Sorted", "Pattern")))
     return ('<div class="light crm" data-play="3200,3400,4600" data-step="2">'
             f'<ol class="steps">{steps}</ol><div class="records" role="img" aria-label="Nine customer records with typos and mixed up columns. Sorted by customer and date, they show that all three customers move from Basic to Plus in March and to Pro in June.">'
-            f'<div class="heads">{head}</div><div class="tiles">{tiles}</div></div></div>\n')
+            f'<p class="plans">Subscription</p><div class="heads">{head}</div><div class="tiles">{tiles}</div></div></div>\n')
 
 
 if __name__ == "__main__":
