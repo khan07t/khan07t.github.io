@@ -263,7 +263,6 @@ main > section#experience { gap: 26px; }
 #projects-title { margin-bottom: -36px; }
 
 /* About me */
-.side-role { color: var(--orange); font-weight: 500; }
 .hello { font-size: 44px; letter-spacing: -0.02em; }
 .about-text { font-size: 20px; line-height: 1.6; max-width: 660px; color: var(--soft); }
 .hello + .about-text { color: var(--text); }
