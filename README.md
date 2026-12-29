@@ -11,6 +11,8 @@ pip install -r requirements.txt
 python build.py
 ```
 
+The light pictures under "What I can do for you" are drawn by `draw.py`. Run it before `build.py` if you change them.
+
 To check it, run `python -m http.server` and open http://localhost:8000. Then commit and push.
 
 ## Add a project
@@ -41,4 +43,4 @@ Text here. Every line that starts with ## shows up in the side menu.
 
 3. Run `python build.py`, then commit and push.
 
-To swap the CV, replace `Adnan_Khan_CV.pdf`. The font is Space Grotesk, under the Open Font License.
+To swap the CV, replace `Adnan_Khan_CV.pdf`. The font is Figtree, under the Open Font License. Icons come from Lucide, Simple Icons and Font Awesome Free.

@@ -8,10 +8,8 @@
 <p class="hero-intro">{{ site.intro }}</p>
 <p class="open">{{ site.open_to }}</p>
 <div class="buttons">
-<a class="button" href="{{ site.cv }}" download>Download CV</a>
-<a class="button outline" href="{{ site.linkedin }}">LinkedIn</a>
-<a class="button outline" href="{{ site.github }}">GitHub</a>
-</div>
+<a class="button" href="{{ site.cv }}" target="_blank" rel="noopener">View my CV</a>
+{% include "icons/links.html" %}</div>
 </div>
 </div>
 {% endblock %}
@@ -25,39 +23,42 @@
 <a href="#skills">Skills</a>
 <a href="#contact">Contact</a>
 </nav>
+<div class="follow">{% include "icons/links.html" %}</div>
 {% endblock %}
 {% block main %}
 <section id="about">
 <h2 class="hello">{{ site.about.title }}</h2>
 {% for t in site.about.text %}<p class="about-text">{{ t }}</p>
 {% endfor %}<div class="about-cards">
-{% for c in site.about.cards %}<div><h3>{{ c.title }}</h3><p class="soft">{{ c.text }}</p></div>
+{% for c in site.about.cards %}<div><h3>{{ c.title }}</h3><p>{{ c.text }}</p></div>
 {% endfor %}</div>
 </section>
 
 <section id="what-i-do">
-<h2>What I can do for you</h2>
+<header class="chapter"><h2>What I can do for you</h2>
+<ol>{% for t, i in [("Find patterns", "patterns"), ("Build models", "models"), ("Automate", "automate"), ("Dashboards", "dashboards")] %}<li><a href="#{{ i }}" data-name="{{ t }}">{{ t }}</a></li>{% endfor %}</ol></header>
 <div class="offers">
-{% for o in site.offers %}<div class="offer">
+{% for o in site.offers %}<div class="offer reveal" id="{{ o.id }}">
 <h3>{{ o.title }}</h3>
-{% include "visuals/" ~ o.visual ~ ".html" %}
 <p class="soft">{{ o.text }}</p>
+{% include "visuals/" ~ o.visual ~ ".html" %}
 {% if o.link %}<p class="links"><a href="{{ o.link.to }}">{{ o.link.text }}</a></p>{% endif %}
 </div>
 {% endfor %}</div>
 </section>
 
 <section id="experience">
-<h2>Experience</h2>
-{% for e in site.experience %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3>{{ e.title }}</h3><p class="soft">{{ e.text }}</p></div></div>
+<header class="chapter"><h2>Experience</h2></header>
+{% for e in site.experience %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3><span class="post">{{ e.role }}</span><span class="firm">{{ e.company }}</span></h3><p class="soft">{{ e.text }}</p></div></div>
 {% endfor %}<h3 class="sub">Education</h3>
-{% for e in site.education %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3>{{ e.title }}</h3><p class="soft">{{ e.text }}</p></div></div>
-{% endfor %}<p class="links"><a href="{{ site.cv }}" download>The full details are in my CV</a></p>
+{% for e in site.education %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3><span class="post">{{ e.role }}</span><span class="firm">{{ e.company }}</span></h3><p class="soft">{{ e.text }}</p></div></div>
+{% endfor %}<p class="links"><a href="{{ site.cv }}" target="_blank" rel="noopener">The full details are in my CV</a></p>
 </section>
 
 <section id="projects" class="projects" aria-labelledby="projects-title">
-<h2 id="projects-title">Projects, start to finish</h2>
-{% for p in projects %}<article>
+<header class="chapter"><h2 id="projects-title">Projects, start to finish</h2>
+<ol>{% for t, i in [("Volkswagen alarms", "p-volkswagen"), ("Hotel photos", "p-trivago-thesis")] %}<li><a href="#{{ i }}" data-name="{{ t }}">{{ t }}</a></li>{% endfor %}</ol></header>
+{% for p in projects %}<article class="reveal" id="p-{{ p.slug }}">
 <h3 class="project-title"><a href="projects/{{ p.slug }}/">{{ p.title }}</a></h3>
 <p class="soft">{{ p.summary }}</p>
 {% if p.card_visual %}{% include "visuals/" ~ p.card_visual ~ ".html" %}{% elif p.image %}<img class="cover" src="{{ root }}{{ p.image }}" alt="{{ p.image_alt }}">{% endif %}
@@ -71,22 +72,26 @@
 {% endfor %}</section>
 
 <section id="how-i-work">
-<h2>How I work</h2>
-<div class="approach">
+<header class="chapter"><h2>How I work</h2></header>
+<div class="raised two">
 {% for a in site.approach %}<div><h3>{{ a.title }}</h3><p class="soft">{{ a.text }}</p></div>
 {% endfor %}</div>
 </section>
 
 <section id="skills">
-<h2>Skills and tools</h2>
-<dl class="skills">
-{% for s in site.skills %}<div><dt>{{ s.name }}</dt><dd>{{ s.text }}</dd></div>
-{% endfor %}</dl>
+<header class="chapter"><h2>Skills and tools</h2></header>
+<div class="sky" data-sky>
+{% for s in site.skills %}<div class="group" id="skill-{{ loop.index }}"><div class="hub">{% include "icons/" ~ s.icon ~ ".html" %}<h3>{{ s.name }}</h3></div>
+{% set n = s.tools|length %}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{% for t in s.tools %}{% set a = (loop.index0 / n * 360 - 90 + (30 if n == 6 else 0))|spot %}<path d="M50 50L{{ a[0] }} {{ a[1] }}"/>{% endfor %}</svg>
+<ul>{% for t in s.tools %}{% set a = (loop.index0 / n * 360 - 90 + (30 if n == 6 else 0))|spot %}<li style="--x:{{ a[0] }}%;--y:{{ a[1] }}%;--i:{{ loop.index0 }}"><i>{% if t|length > 1 %}{% include "logos/" ~ t[1] ~ ".html" %}{% endif %}</i>{{ t[0] }}</li>{% endfor %}</ul></div>
+{% endfor %}<div class="choose" role="group" aria-label="Skills" hidden>{% for s in site.skills %}<button type="button" aria-controls="skill-{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{% include "icons/" ~ s.icon ~ ".html" %}<span>{{ s.name }}</span></button>{% endfor %}</div>
+</div>
+<p class="muted">{{ site.languages }}</p>
 </section>
 
 <section id="contact" class="contact">
-<h2>Get in touch</h2>
+<header class="chapter"><h2>Get in touch</h2></header>
 <p class="soft">{{ site.availability }}</p>
-<p class="links"><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="{{ site.linkedin }}">LinkedIn</a><a href="{{ site.github }}">GitHub</a></p>
+<div class="reach"><a href="mailto:{{ site.email }}">{% include "icons/email.html" %}Email</a><a href="{{ site.linkedin }}">{% include "icons/linkedin.html" %}LinkedIn</a><a href="{{ site.github }}">{% include "icons/github.html" %}GitHub</a></div>
 </section>
 {% endblock %}

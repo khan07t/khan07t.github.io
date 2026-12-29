@@ -18,6 +18,8 @@ from scene import scene
 
 HERE = Path(__file__).parent
 env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=True)
+# Places a tool around its skill: an angle in degrees becomes a spot in percent
+env.filters["spot"] = lambda deg: (round(50 + 39 * math.cos(math.radians(deg)), 1), round(50 + 37 * math.sin(math.radians(deg)), 1))
 
 
 def random_numbers(seed):

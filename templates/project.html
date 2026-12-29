@@ -7,6 +7,7 @@
 {% for h in headings %}<a href="#{{ h.id }}">{{ h.name }}</a>
 {% endfor %}</nav>
 {% if p.code %}<div class="buttons"><a class="button" href="{{ p.code }}">See the code</a></div>{% endif %}
+<div class="follow">{% include "icons/links.html" %}</div>
 {% endblock %}
 {% block main %}
 <article class="story">

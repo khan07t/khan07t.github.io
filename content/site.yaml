@@ -28,18 +28,22 @@ address: []
 
 # The four cards under the skyline. "visual" is a file in templates/visuals/.
 offers:
-  - title: Find patterns in data
-    text: One fault in a factory can set off the same alarms again and again. I built a system for Volkswagen that finds those patterns, so engineers can go after the cause.
+  - id: patterns
+    title: Find patterns in data
+    text: I find what keeps repeating, and check that it's real.
     visual: offer-patterns
-    link: {text: See how it works, to: projects/volkswagen/}
-  - title: Make image models more reliable
-    text: At trivago, I improved the labels and retrained the model that tags hotel photos. Wrong tags went from about 1 in 3 to 1 in 9.
-    visual: offer-tags
-  - title: Automate processes
-    text: Some of the bank's systems had no API, so I built bots that worked through the screens the way a person would. They moved the data, ran the checks and filed the documents, with fewer manual errors.
+    link: {text: See a real example, to: projects/volkswagen/}
+  - id: models
+    title: Build models, end to end
+    text: From messy data to a model people use.
+    visual: offer-models
+  - id: automate
+    title: Automate processes
+    text: Bots take the repeated steps. People keep the tricky ones.
     visual: offer-automation
-  - title: Build dashboards that answer questions
-    text: This is a rebuilt example of a Looker dashboard I made at trivago. The partnerships team used it to see what each partner really delivered before they negotiated.
+  - id: dashboards
+    title: Build dashboards that answer questions
+    text: Rebuilt from a Looker dashboard I made at trivago.
     visual: offer-dashboard
 
 approach:
@@ -54,35 +58,41 @@ approach:
 
 experience:
   - when: 2024 to 2026
-    title: trivago, Data Scientist
+    role: Data Scientist
+    company: trivago
     text: I worked on the quality of hotel photos. I retrained the image-tagging model, wrote the labelling guide and built the test data behind it. I also built Looker dashboards for product managers and the partnerships team, and a Gemini pipeline that turns photos into short property summaries.
   - when: Jul to Dec 2025
-    title: trivago, master's thesis
+    role: Master's thesis
+    company: trivago
     text: I built a pipeline that detects amenities in hotel photos and writes the questions a traveller would ask about them. I compared seven ways to generate the questions, then tested the results in a user study.
   - when: 2024 to 2025
-    title: Volkswagen, master's project
+    role: Master's project
+    company: Volkswagen
     text: I built a system that groups a year of plant alarms into error cascades and predicts when they could happen again. I designed the features and models, checked the results with plant engineers and deployed it as a daily Docker app. A Power BI dashboard let maintenance engineers investigate the faults.
   - when: 2019 to 2022
-    title: Tata Consultancy Services, RPA Developer
+    role: RPA Developer
+    company: Tata Consultancy Services
     text: I automated banking processes for NatWest and Royal Bank of Scotland, from account opening and document checks to lending. That included the UK government's Covid loan schemes. I worked on the design with analysts and architects, then built, tested, documented and deployed each automation to production. In one workflow, about 20 hours of manual work came down to under eight minutes.
 
 education:
   - when: 2022 to 2026
-    title: M.Eng. Industrial Informatics
-    text: Hochschule Emden/Leer, Germany. Specialised in data analytics.
+    role: Master of Engineering
+    company: Industrial Informatics
+    text: Hochschule Emden/Leer, Germany
   - when: 2015 to 2019
-    title: B.E. Electronics and Communication
+    role: Bachelor of Engineering
+    company: Electronics and Communication
     text: RGPV, India
 
+# Each tool can have a logo from templates/logos
 skills:
-  - {name: Programming, text: "Python, SQL, pandas, NumPy, scikit-learn, PyTorch"}
-  - {name: Machine learning, text: "Computer vision (image classification, zero-shot object detection with OWL-ViT), NLP (BERT embeddings), clustering, feature engineering, model evaluation and error analysis"}
-  - {name: Statistics and experiments, text: "Sampling design, threshold tuning, user studies and rating analysis, comparison of model versions and generation backends"}
-  - {name: Labelling and data quality, text: "Pre-labelling and screening with Gemini, labelling guidelines, annotation QA, inter-annotator agreement, stratified sampling, Label Studio, Roboflow"}
-  - {name: Time-series data, text: "Industrial PLC alarm logs, temporal clustering, timestamp alignment, feature engineering over time windows"}
-  - {name: MLOps practice, text: "Reproducible, resumable pipelines with run ledgers, versioned model releases, model validation, Docker deployment, Git, lifecycle from prototype to production"}
-  - {name: Data and BI, text: "BigQuery, GCS, Apache Spark, REST APIs, Kubernetes, Looker (LookML data modelling), Looker Studio, Power BI"}
-  - {name: Workflow automation, text: "UiPath, Orchestrator queues, REST API integration, process design with business analysts"}
-  - {name: AI tools, text: "Gemini on Vertex AI, LLM evaluation, prompt design, daily use of Claude Code, Codex, GitHub Copilot and MCP tools"}
-  - {name: Familiar with, text: "Databricks, Microsoft Azure, dbt, MLflow"}
-  - {name: Languages, text: "English C1, German A2, Hindi native"}
+  - {name: Programming, icon: code, tools: [[Python, python], [SQL], [pandas, pandas], [NumPy, numpy], [scikit-learn, scikitlearn], [PyTorch, pytorch]]}
+  - {name: Machine learning, icon: brain, tools: [[Computer vision], [Language models], [Clustering], [Time series], [Object detection], [Evaluation]]}
+  - {name: Generative AI, icon: sparkles, tools: [[Gemini, googlegemini], [Vertex AI, googlecloud], [Claude Code, claude], [Codex, openai], [Copilot, githubcopilot], [LLM evaluation]]}
+  - {name: Data and BI, icon: chart-column, tools: [[BigQuery, googlebigquery], [Looker, looker], [Power BI], [Spark, apachespark], [Cloud Storage, googlecloudstorage], [Looker Studio, looker]]}
+  - {name: Data quality, icon: tag, tools: [[Label Studio], [Roboflow, roboflow], [Labelling guides], [Sampling], [User studies], [Annotation QA]]}
+  - {name: Deployment, icon: rocket, tools: [[Docker, docker], [Kubernetes, kubernetes], [Git, git], [Pipelines], [Model releases]]}
+  - {name: Automation, icon: bot, tools: [[UiPath, uipath], [Orchestrator], [REST APIs], [Splunk, splunk], [Process design]]}
+  - {name: Familiar with, icon: compass, tools: [[Databricks, databricks], [Azure], [dbt, dbt], [MLflow, mlflow]]}
+
+languages: English C1, German A2, Hindi native

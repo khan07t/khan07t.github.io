@@ -1,18 +1,31 @@
-{% set views = [
- {"name": "High priority", "now": "4,200", "last": "4,150", "change": "+50", "images": "186,000", "src": [82, 14, 4], "max": 640,
-  "rows": [("Hotel A", 640, 210, "+430", "Increased"), ("Hotel B", 512, 480, "+32", "Increased"), ("Hotel C", 388, 388, "0", "No change"), ("Hotel D", 145, 410, "-265", "Decreased"), ("Hotel E", 0, 96, "-96", "Disabled")]},
- {"name": "Low priority", "now": "61,300", "last": "61,900", "change": "-600", "images": "912,000", "src": [90, 8, 2], "max": 96,
-  "rows": [("Hotel F", 96, 40, "+56", "Increased"), ("Hotel G", 54, 54, "0", "No change"), ("Hotel H", 31, 62, "-31", "Decreased"), ("Hotel I", 22, 18, "+4", "Increased"), ("Hotel J", 0, 25, "-25", "Disabled")]}] %}
-<div class="panel dash" data-tabs>
-<div class="dash-head"><div><strong>Partner image inventory</strong><span class="note">Example data</span></div>
-<div class="tabs" hidden><div role="group" aria-label="Priority of the hotels">{% for v in views %}<button type="button" class="button outline" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ v.name }}</button>{% endfor %}</div></div></div>
-{% for v in views %}<div data-panel><b>{{ v.name }}</b>
-<div class="tiles"><div><span>Hotels this week</span><strong>{{ v.now }}</strong></div><div><span>Hotels last week</span><strong>{{ v.last }}</strong></div><div><span>Change</span><strong>{{ v.change|replace("-", "−") }}</strong></div><div><span>Active images</span><strong>{{ v.images }}</strong></div></div>
-<div class="tile"><span>Images by source</span>
-<div class="stack" aria-hidden="true">{% for s in v.src %}<i class="c{{ loop.index0 }}" style="flex:{{ s }}"></i>{% endfor %}</div>
-<div class="key">{% for n in ["Partner", "Hotelier", "Own"] %}<span><i class="c{{ loop.index0 }}"></i>{{ n }} {{ v.src[loop.index0] }}%</span>{% endfor %}</div></div>
-<div class="tile"><table><thead><tr><th>Hotel</th><th>Images this week</th><th class="n">Last week</th><th class="n">Change</th><th class="status">Status</th></tr></thead><tbody>
-{% for h, a, b, c, s in v.rows %}<tr><td>{{ h }}</td><td><div class="cell"><i style="width:{{ (a / v.max * 60)|round(1) }}%"></i>{{ a }}</div></td><td class="n">{{ b }}</td><td class="n">{{ c|replace("-", "−") }}</td><td class="status">{{ s }}</td></tr>
-{% endfor %}</tbody></table></div>
+<div class="light board" data-tabs>
+<div class="board-head"><div><strong>Partner Image Inventory</strong><span>Made-up numbers</span></div><div class="tabs" hidden><div role="group" aria-label="Priority of the hotels"><button type="button" aria-pressed="true">High priority</button><button type="button" aria-pressed="false">Low priority</button></div></div></div>
+<div data-panel><b class="which">High priority</b>
+<div class="figures"><div class="f1"><strong>48,210</strong><span>Hotels this week</span></div><div class="f2"><strong>47,905</strong><span>Last week</span></div><div><strong>+305</strong><span>Change</span></div><div class="f4"><strong>1.28M</strong><span>Active images</span></div></div>
+<div class="charts">
+<div><h4>Images by source</h4><div class="donut"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#3E7BE0" stroke-width="26" stroke-dasharray="253.3 326.7" stroke-dashoffset="0.0" transform="rotate(-90 70 70)"/><circle cx="70" cy="70" r="52" fill="none" stroke="#FF9D73" stroke-width="26" stroke-dasharray="54.0 326.7" stroke-dashoffset="-254.8" transform="rotate(-90 70 70)"/><circle cx="70" cy="70" r="52" fill="none" stroke="#F0C95A" stroke-width="26" stroke-dasharray="14.8 326.7" stroke-dashoffset="-310.4" transform="rotate(-90 70 70)"/></svg><ul><li style="--c:#3E7BE0">Partner <b>78%</b></li><li style="--c:#FF9D73">Hotelier <b>17%</b></li><li style="--c:#F0C95A">Own <b>5%</b></li></ul></div>
+<h4>Hotels by tier</h4><div class="seg"><span>A</span><div><i style="width:39.7%;background:#3E7BE0"></i><i style="width:38.1%;background:#FF9D73"></i></div><b>6,420</b></div><div class="seg"><span>B</span><div><i style="width:70.4%;background:#3E7BE0"></i><i style="width:71.8%;background:#FF9D73"></i></div><b>11,380</b></div><div class="seg"><span>C1</span><div><i style="width:88.2%;background:#3E7BE0"></i><i style="width:86.8%;background:#FF9D73"></i></div><b>14,250</b></div><div class="seg"><span>C2</span><div><i style="width:100.0%;background:#3E7BE0"></i><i style="width:99.8%;background:#FF9D73"></i></div><b>16,160</b></div><p class="legend"><span style="--c:#3E7BE0">This week</span><span style="--c:#FF9D73">Last week</span></p></div>
+<div><h4>Biggest changes</h4><table><thead><tr><th>Hotel</th><th class="opt">Tier</th><th>Images</th><th class="n opt">Before</th><th class="n">Change</th></tr></thead><tbody>
+<tr><td>Hotel 01</td><td class="opt">A</td><td><div class="meter"><i style="width:58%"></i>642</div></td><td class="n opt">128</td><td class="n"><span class="up">+514</span></td></tr>
+<tr><td>Hotel 02</td><td class="opt">C2</td><td><div class="meter"><i style="width:46%"></i>505</div></td><td class="n opt">96</td><td class="n"><span class="up">+409</span></td></tr>
+<tr><td>Hotel 03</td><td class="opt">B</td><td><div class="meter"><i style="width:43%"></i>471</div></td><td class="n opt">260</td><td class="n"><span class="up">+211</span></td></tr>
+<tr><td>Hotel 04</td><td class="opt">C1</td><td><div class="meter"><i style="width:35%"></i>388</div></td><td class="n opt">388</td><td class="n"><span class="flat">0</span></td></tr>
+<tr><td>Hotel 05</td><td class="opt">A</td><td><div class="meter"><i style="width:27%"></i>301</div></td><td class="n opt">344</td><td class="n"><span class="down">−43</span></td></tr>
+<tr><td>Hotel 06</td><td class="opt">B</td><td><div class="meter"><i style="width:19%"></i>214</div></td><td class="n opt">520</td><td class="n"><span class="down">−306</span></td></tr>
+</tbody></table></div>
+</div></div>
+<div data-panel><b class="which">Low priority</b>
+<div class="figures"><div class="f1"><strong>312,400</strong><span>Hotels this week</span></div><div class="f2"><strong>313,500</strong><span>Last week</span></div><div><strong>−1,100</strong><span>Change</span></div><div class="f4"><strong>5.93M</strong><span>Active images</span></div></div>
+<div class="charts">
+<div><h4>Images by source</h4><div class="donut"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="none" stroke="#3E7BE0" stroke-width="26" stroke-dasharray="272.9 326.7" stroke-dashoffset="0.0" transform="rotate(-90 70 70)"/><circle cx="70" cy="70" r="52" fill="none" stroke="#FF9D73" stroke-width="26" stroke-dasharray="37.7 326.7" stroke-dashoffset="-274.4" transform="rotate(-90 70 70)"/><circle cx="70" cy="70" r="52" fill="none" stroke="#F0C95A" stroke-width="26" stroke-dasharray="11.6 326.7" stroke-dashoffset="-313.7" transform="rotate(-90 70 70)"/></svg><ul><li style="--c:#3E7BE0">Partner <b>84%</b></li><li style="--c:#FF9D73">Hotelier <b>12%</b></li><li style="--c:#F0C95A">Own <b>4%</b></li></ul></div>
+<h4>Hotels by tier</h4><div class="seg"><span>D1</span><div><i style="width:99.2%;background:#3E7BE0"></i><i style="width:100.0%;background:#FF9D73"></i></div><b>188,300</b></div><div class="seg"><span>D2</span><div><i style="width:37.9%;background:#3E7BE0"></i><i style="width:37.3%;background:#FF9D73"></i></div><b>71,900</b></div><div class="seg"><span>D3</span><div><i style="width:27.5%;background:#3E7BE0"></i><i style="width:27.8%;background:#FF9D73"></i></div><b>52,200</b></div><p class="legend"><span style="--c:#3E7BE0">This week</span><span style="--c:#FF9D73">Last week</span></p></div>
+<div><h4>Biggest changes</h4><table><thead><tr><th>Hotel</th><th class="opt">Tier</th><th>Images</th><th class="n opt">Before</th><th class="n">Change</th></tr></thead><tbody>
+<tr><td>Hotel 07</td><td class="opt">D1</td><td><div class="meter"><i style="width:58%"></i>96</div></td><td class="n opt">22</td><td class="n"><span class="up">+74</span></td></tr>
+<tr><td>Hotel 08</td><td class="opt">D2</td><td><div class="meter"><i style="width:49%"></i>81</div></td><td class="n opt">40</td><td class="n"><span class="up">+41</span></td></tr>
+<tr><td>Hotel 09</td><td class="opt">D1</td><td><div class="meter"><i style="width:39%"></i>64</div></td><td class="n opt">64</td><td class="n"><span class="flat">0</span></td></tr>
+<tr><td>Hotel 10</td><td class="opt">D3</td><td><div class="meter"><i style="width:31%"></i>52</div></td><td class="n opt">71</td><td class="n"><span class="down">−19</span></td></tr>
+<tr><td>Hotel 11</td><td class="opt">D2</td><td><div class="meter"><i style="width:20%"></i>33</div></td><td class="n opt">30</td><td class="n"><span class="up">+3</span></td></tr>
+<tr><td>Hotel 12</td><td class="opt">D3</td><td><div class="meter"><i style="width:7%"></i>12</div></td><td class="n opt">58</td><td class="n"><span class="down">−46</span></td></tr>
+</tbody></table></div>
+</div></div>
 </div>
-{% endfor %}</div>
