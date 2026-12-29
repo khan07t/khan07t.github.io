@@ -15,9 +15,7 @@ card_visual: alarm-dots
 
 ## The problem
 
-Some faults did more than stop one machine. A transition door would fail, for example, and production behind it came to a halt. The alarms were all logged, but nothing showed which ones came from the same fault.
-
-[[alarm-numbers]]
+Some faults did more than stop one machine. A transition door would fail, for example, and production behind it came to a halt. A year of alarms from 75 machine controllers was all logged, but nothing showed which ones came from the same fault.
 
 ## How it works
 

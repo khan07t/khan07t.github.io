@@ -16,23 +16,52 @@
 </div>
 {% endblock %}
 {% block side %}
+<div><div class="name small-name">{{ site.name }}</div><p class="side-role">{{ site.role }}</p></div>
 <nav aria-label="Sections">
-<a href="#projects">Projects</a>
+<a href="#about">About me</a>
+<a href="#what-i-do">What I do</a>
 <a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#how-i-work">How I work</a>
 <a href="#skills">Skills</a>
 <a href="#contact">Contact</a>
 </nav>
 {% endblock %}
 {% block main %}
-<section class="numbers" aria-label="Key results">
-{% for n in site.numbers %}<div><div class="big">{{ n.value }}</div><p class="muted">{{ n.text }}</p></div>
-{% endfor %}</section>
+<section id="about">
+<h2 class="hello">{{ site.about.title }}</h2>
+{% for t in site.about.text %}<p class="about-text">{{ t }}</p>
+{% endfor %}<div class="about-cards">
+{% for c in site.about.cards %}<div><h3>{{ c.title }}</h3><p class="soft">{{ c.text }}</p></div>
+{% endfor %}</div>
+</section>
 
-<section id="projects" class="projects" aria-label="Projects">
+<section id="what-i-do">
+<h2>What I can do for you</h2>
+<div class="offers">
+{% for o in site.offers %}<div class="offer">
+<h3>{{ o.title }}</h3>
+{% include "visuals/" ~ o.visual ~ ".html" %}
+<p class="soft">{{ o.text }}</p>
+{% if o.link %}<p class="links"><a href="{{ o.link.to }}">{{ o.link.text }}</a></p>{% endif %}
+</div>
+{% endfor %}</div>
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+{% for e in site.experience %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3>{{ e.title }}</h3><p class="soft">{{ e.text }}</p></div></div>
+{% endfor %}<h3 class="sub">Education</h3>
+{% for e in site.education %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3>{{ e.title }}</h3><p class="soft">{{ e.text }}</p></div></div>
+{% endfor %}<p class="links"><a href="{{ site.cv }}" download>The full details are in my CV</a></p>
+</section>
+
+<section id="projects" class="projects" aria-labelledby="projects-title">
+<h2 id="projects-title">Projects, start to finish</h2>
 {% for p in projects %}<article>
-{% if p.card_visual %}{% include "visuals/" ~ p.card_visual ~ ".html" %}{% elif p.image %}<img class="cover" src="{{ root }}{{ p.image }}" alt="{{ p.image_alt }}">{% endif %}
-<h2><a href="projects/{{ p.slug }}/">{{ p.title }}</a></h2>
+<h3 class="project-title"><a href="projects/{{ p.slug }}/">{{ p.title }}</a></h3>
 <p class="soft">{{ p.summary }}</p>
+{% if p.card_visual %}{% include "visuals/" ~ p.card_visual ~ ".html" %}{% elif p.image %}<img class="cover" src="{{ root }}{{ p.image }}" alt="{{ p.image_alt }}">{% endif %}
 <dl>
 <div><dt>Role</dt><dd>{{ p.role }}</dd></div>
 <div><dt>Built with</dt><dd>{{ p.built_with }}</dd></div>
@@ -42,13 +71,15 @@
 </article>
 {% endfor %}</section>
 
-<section id="experience">
-<h2>Experience</h2>
-{% for e in site.experience %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3>{{ e.title }}</h3><p class="soft">{{ e.text }}</p></div></div>
-{% endfor %}</section>
+<section id="how-i-work">
+<h2>How I work</h2>
+<div class="approach">
+{% for a in site.approach %}<div><h3>{{ a.title }}</h3><p class="soft">{{ a.text }}</p></div>
+{% endfor %}</div>
+</section>
 
 <section id="skills">
-<h2>Skills</h2>
+<h2>Skills and tools</h2>
 <dl class="skills">
 {% for s in site.skills %}<div><dt>{{ s.name }}</dt><dd>{{ s.text }}</dd></div>
 {% endfor %}</dl>

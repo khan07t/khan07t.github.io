@@ -1,0 +1,5 @@
+<div class="panel tagged">
+{% for photo, was, now in [("bedroom", "Living room", "Bedroom"), ("bathroom", "Swimming pool", "Bathroom"), ("living-room", "Reception", "Living room")] %}<figure><img src="{{ root }}assets/{{ photo }}.jpg" width="480" height="360" alt="Hotel photo of a {{ now|lower }}">
+<figcaption><span class="was">Before <b>{{ was }}</b></span><span class="now">After <b>{{ now }}</b></span></figcaption></figure>
+{% endfor %}<p class="note">Example tags. Images: trivago N.V.</p>
+</div>

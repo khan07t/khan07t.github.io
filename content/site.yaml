@@ -1,43 +1,88 @@
 name: Adnan Khan
 role: Data Scientist, Köln
 url: https://khan07t.github.io
-intro: I find patterns in messy images and machine data, and build the models and dashboards that people use to act on them.
+intro: I turn messy data into tools that people use.
+about:
+  title: Hi, I'm Adnan.
+  text:
+    - I'm a data enthusiast, and I like building things that people can use directly or build on further.
+    - I also like automating things. I'm always curious about which processes could work better, which ones nobody needs any more, and what the data behind them says.
+    - I started out automating banking processes in India. That curiosity about data brought me to Germany for a master's, then to a project at Volkswagen, and to trivago to work with hotel images.
+  cards:
+    - title: What I enjoy
+      text: The moment a pattern shows up in data that looked like noise. And then finding out if it's real.
+    - title: What I'm working towards
+      text: Owning a product from the first question to the version people use every day.
+    - title: Outside work
+      text: Padel, board games and trying to make a better espresso at home. I'm always open to learning something new.
 email: khan.adnan770@gmail.com
 linkedin: https://www.linkedin.com/in/adnan-khan-182380149/
 github: https://github.com/khan07t
 cv: Adnan_Khan_CV.pdf
 open_to: Open to roles across NRW or fully remote
-availability: I'm in Köln and open to roles across NRW or fully remote.
+availability: Have messy data, a slow process or a model nobody quite trusts? I'd like to hear about it. I'm in Köln and open to roles across NRW or fully remote.
 
 # Fill this in to add an Impressum page and a link to it on every page.
 # Example: address: ["Street 1", "50667 Köln", "Germany"]
 address: []
 
-numbers:
-  - {value: 67% to 89%, text: "precision of trivago's image tagging model, over three releases"}
-  - {value: 9.35M, text: Volkswagen plant alarms grouped into error cascades}
-  - {value: 5 min to 72 s, text: full load time of a trivago dashboard}
-  - {value: "120 to 1,000", text: "bank applications processed per day, through automation at TCS"}
+# The four cards under the skyline. "visual" is a file in templates/visuals/.
+offers:
+  - title: Find patterns in data
+    text: One fault in a factory can set off the same alarms again and again. I built a system for Volkswagen that finds those patterns, so engineers can go after the cause.
+    visual: offer-patterns
+    link: {text: See how it works, to: projects/volkswagen/}
+  - title: Make image models more reliable
+    text: At trivago, I improved the labels and retrained the model that tags hotel photos. Wrong tags went from about 1 in 3 to 1 in 9.
+    visual: offer-tags
+  - title: Automate processes
+    text: Some of the bank's systems had no API, so I built bots that worked through the screens the way a person would. They moved the data, ran the checks and filed the documents, with fewer manual errors.
+    visual: offer-automation
+  - title: Build dashboards that answer questions
+    text: This is a rebuilt example of a Looker dashboard I made at trivago. The partnerships team used it to see what each partner really delivered before they negotiated.
+    visual: offer-dashboard
+
+approach:
+  - title: Start with the people
+    text: Before I build anything, I ask who will use it and what they need to decide.
+  - title: Fix the data first
+    text: At trivago I wrote the guide that got annotators to agree on what they saw. A model is only as good as its labels.
+  - title: Show the weak spots
+    text: My thesis page says which amenity the detector struggles with. You should know that before you rely on it.
+  - title: Build it to keep running
+    text: The Volkswagen app ran every day on its own. If a file failed, it set it aside and carried on.
 
 experience:
   - when: 2024 to 2026
-    title: Data Scientist, trivago
-    text: Retrained and evaluated the production image tagging model, built Looker dashboards, and wrote the labelling guideline that raised annotator agreement from 76% to 93.9%.
+    title: trivago, Data Scientist
+    text: I worked on the quality of hotel photos. I retrained the image-tagging model, wrote the labelling guide and built the test data behind it. I also built Looker dashboards for product managers and the partnerships team, and a Gemini pipeline that turns photos into short property summaries.
+  - when: Jul to Dec 2025
+    title: trivago, master's thesis
+    text: I built a pipeline that detects amenities in hotel photos and writes the questions a traveller would ask about them. I compared seven ways to generate the questions, then tested the results in a user study.
+  - when: 2024 to 2025
+    title: Volkswagen, master's project
+    text: I built a system that groups a year of plant alarms into error cascades and predicts when they could happen again. I designed the features and models, checked the results with plant engineers and deployed it as a daily Docker app. A Power BI dashboard let maintenance engineers investigate the faults.
   - when: 2019 to 2022
-    title: RPA Developer, Tata Consultancy Services
-    text: Delivered over 30 automations for NatWest and Royal Bank of Scotland, from first design to handover.
-  - when: "2026"
+    title: Tata Consultancy Services, RPA Developer
+    text: I automated banking processes for NatWest and Royal Bank of Scotland, from account opening and document checks to lending. That included the UK government's Covid loan schemes. I worked on the design with analysts and architects, then built, tested, documented and deployed each automation to production. In one workflow, about 20 hours of manual work came down to under eight minutes.
+
+education:
+  - when: 2022 to 2026
     title: M.Eng. Industrial Informatics
-    text: Hochschule Emden/Leer, specialising in data analytics.
+    text: Hochschule Emden/Leer, Germany. Specialised in data analytics.
+  - when: 2015 to 2019
+    title: B.E. Electronics and Communication
+    text: RGPV, India
 
 skills:
   - {name: Programming, text: "Python, SQL, pandas, NumPy, scikit-learn, PyTorch"}
-  - {name: Machine learning, text: "Computer vision, NLP, clustering, time series, feature engineering, model evaluation"}
-  - {name: Generative AI, text: "Gemini on Vertex AI, LLM evaluation, prompt design"}
-  - {name: Dashboards, text: "Looker, LookML, Looker Studio, Power BI"}
-  - {name: Data and cloud, text: "BigQuery, GCS, Apache Spark, REST APIs"}
-  - {name: Deployment, text: "Docker, Kubernetes, Git, reproducible pipelines"}
-  - {name: Data quality, text: "Labelling guidelines, annotation QA, Label Studio, sampling"}
-  - {name: Automation, text: "UiPath, Orchestrator, process design"}
-  - {name: AI coding tools, text: "Claude Code, Codex, GitHub Copilot, MCP"}
+  - {name: Machine learning, text: "Computer vision (image classification, zero-shot object detection with OWL-ViT), NLP (BERT embeddings), clustering, feature engineering, model evaluation and error analysis"}
+  - {name: Statistics and experiments, text: "Sampling design, threshold tuning, user studies and rating analysis, comparison of model versions and generation backends"}
+  - {name: Labelling and data quality, text: "Pre-labelling and screening with Gemini, labelling guidelines, annotation QA, inter-annotator agreement, stratified sampling, Label Studio, Roboflow"}
+  - {name: Time-series data, text: "Industrial PLC alarm logs, temporal clustering, timestamp alignment, feature engineering over time windows"}
+  - {name: MLOps practice, text: "Reproducible, resumable pipelines with run ledgers, versioned model releases, model validation, Docker deployment, Git, lifecycle from prototype to production"}
+  - {name: Data and BI, text: "BigQuery, GCS, Apache Spark, REST APIs, Kubernetes, Looker (LookML data modelling), Looker Studio, Power BI"}
+  - {name: Workflow automation, text: "UiPath, Orchestrator queues, REST API integration, process design with business analysts"}
+  - {name: AI tools, text: "Gemini on Vertex AI, LLM evaluation, prompt design, daily use of Claude Code, Codex, GitHub Copilot and MCP tools"}
+  - {name: Familiar with, text: "Databricks, Microsoft Azure, dbt, MLflow"}
   - {name: Languages, text: "English C1, German A2, Hindi native"}

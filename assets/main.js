@@ -22,6 +22,24 @@ document.querySelectorAll("[data-tabs]").forEach((box) => {
   show(0);
 });
 
+// The banking bot works through its steps once it is on screen
+document.querySelectorAll(".robot").forEach((robot) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const button = robot.querySelector("button");
+  let timers = [];
+  const run = () => {
+    timers.forEach(clearTimeout);
+    robot.classList.add("running");
+    robot.dataset.step = 0;
+    timers = [[700, 1], [2100, 2], [4400, 3], [5800, 4]].map(([ms, n]) => setTimeout(() => { robot.dataset.step = n; }, ms));
+  };
+  button.hidden = false;
+  button.addEventListener("click", run);
+  new IntersectionObserver((seen, watcher) => {
+    if (seen[0].isIntersecting) { watcher.disconnect(); run(); }
+  }, { threshold: 0.4 }).observe(robot);
+});
+
 // Highlight the section being read in the menu
 const links = [...document.querySelectorAll('nav a[href^="#"]')];
 const targets = links.map((a) => document.getElementById(a.hash.slice(1)));

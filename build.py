@@ -86,7 +86,7 @@ def main():
         shutil.rmtree(HERE / folder, ignore_errors=True)
 
     write("index.html", "home.html", projects=projects,
-          page_title=f"{site['name']}, {site['role']}", description=site["intro"], **shared)
+          page_title=f"{site['name']}, {site['role']}", description=site["about"]["text"][0], **shared)
 
     for p in projects:
         md = markdown.Markdown(extensions=["toc", "tables", "fenced_code"])

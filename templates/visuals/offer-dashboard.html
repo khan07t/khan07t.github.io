@@ -1,0 +1,18 @@
+{% set views = [
+ {"name": "High priority", "now": "4,200", "last": "4,150", "change": "+50", "images": "186,000", "src": [82, 14, 4], "max": 640,
+  "rows": [("Hotel A", 640, 210, "+430", "Increased"), ("Hotel B", 512, 480, "+32", "Increased"), ("Hotel C", 388, 388, "0", "No change"), ("Hotel D", 145, 410, "-265", "Decreased"), ("Hotel E", 0, 96, "-96", "Disabled")]},
+ {"name": "Low priority", "now": "61,300", "last": "61,900", "change": "-600", "images": "912,000", "src": [90, 8, 2], "max": 96,
+  "rows": [("Hotel F", 96, 40, "+56", "Increased"), ("Hotel G", 54, 54, "0", "No change"), ("Hotel H", 31, 62, "-31", "Decreased"), ("Hotel I", 22, 18, "+4", "Increased"), ("Hotel J", 0, 25, "-25", "Disabled")]}] %}
+<div class="panel dash" data-tabs>
+<div class="dash-head"><div><strong>Partner image inventory</strong><span class="note">Example data</span></div>
+<div class="tabs" hidden><div role="group" aria-label="Priority of the hotels">{% for v in views %}<button type="button" class="button outline" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ v.name }}</button>{% endfor %}</div></div></div>
+{% for v in views %}<div data-panel><b>{{ v.name }}</b>
+<div class="tiles"><div><span>Hotels this week</span><strong>{{ v.now }}</strong></div><div><span>Hotels last week</span><strong>{{ v.last }}</strong></div><div><span>Change</span><strong>{{ v.change|replace("-", "−") }}</strong></div><div><span>Active images</span><strong>{{ v.images }}</strong></div></div>
+<div class="tile"><span>Images by source</span>
+<div class="stack" aria-hidden="true">{% for s in v.src %}<i class="c{{ loop.index0 }}" style="flex:{{ s }}"></i>{% endfor %}</div>
+<div class="key">{% for n in ["Partner", "Hotelier", "Own"] %}<span><i class="c{{ loop.index0 }}"></i>{{ n }} {{ v.src[loop.index0] }}%</span>{% endfor %}</div></div>
+<div class="tile"><table><thead><tr><th>Hotel</th><th>Images this week</th><th class="n">Last week</th><th class="n">Change</th><th class="status">Status</th></tr></thead><tbody>
+{% for h, a, b, c, s in v.rows %}<tr><td>{{ h }}</td><td><div class="cell"><i style="width:{{ (a / v.max * 60)|round(1) }}%"></i>{{ a }}</div></td><td class="n">{{ b }}</td><td class="n">{{ c|replace("-", "−") }}</td><td class="status">{{ s }}</td></tr>
+{% endfor %}</tbody></table></div>
+</div>
+{% endfor %}</div>

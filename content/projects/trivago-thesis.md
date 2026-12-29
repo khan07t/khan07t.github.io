@@ -1,7 +1,7 @@
 ---
 order: 2
 title: Turning hotel photos into traveller questions
-summary: A pipeline that spots what is in a hotel photo, then writes the questions a solo traveller, couple or group would ask about it. 37 people tested it and gave 2,775 ratings, averaging 3.36 out of 5 for usefulness.
+summary: A pipeline that spots what is in a hotel photo, then writes the questions a solo traveller, couple or family would ask about it. In a user study with university groups, trivago and the general public, the questions scored 3.36 out of 5 for usefulness.
 intro: Hotel photos show details that can decide a booking, but nobody points them out. I built a pipeline that finds them and writes the questions a traveller would want to ask.
 role: Master's thesis with trivago
 when: July to December 2025
