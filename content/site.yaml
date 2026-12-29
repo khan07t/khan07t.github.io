@@ -35,7 +35,7 @@ offers:
     link: {text: See a real example, to: projects/volkswagen/}
   - id: models
     title: Build models, end to end
-    text: From messy data to a model people use.
+    text: From messy data to a model people use, one stage at a time.
     visual: offer-models
   - id: automate
     title: Automate processes
@@ -43,7 +43,7 @@ offers:
     visual: offer-automation
   - id: dashboards
     title: Build dashboards that answer questions
-    text: Rebuilt from a Looker dashboard I made at trivago.
+    text: The numbers that matter, on one page.
     visual: offer-dashboard
 
 approach:

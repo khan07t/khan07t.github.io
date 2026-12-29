@@ -2,5 +2,5 @@
 <p class="say-now" aria-hidden="true"><span>Raw alarms</span><span class="on">Grouped into cascades</span></p>
 {% for l in lanes %}<div class="lane"><span>Machine {{ l.name }}</span><div aria-hidden="true">{% for t in l.ticks %}<i class="c{{ t.c }}" style="left:{{ t.x }}%"></i>{% endfor %}</div></div>
 {% endfor %}
-<div class="panel-foot"><span class="note">Each mark is an alarm, each colour a cascade. Time runs left to right. Simulated data.</span></div>
+<div class="panel-foot"><span class="note">Each mark is an alarm, each colour a cascade. Time runs left to right.</span></div>
 </div>

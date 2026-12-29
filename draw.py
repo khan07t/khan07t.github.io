@@ -72,10 +72,30 @@ def deliver():
     return BASE + screen + keys
 
 
+STAGES = [("Collect", collect, "Photos, logs or text"), ("Clean", clean, "Fix what is broken"), ("Train", train, "Learn from examples"),
+          ("Test", test, "Good enough?"), ("Deliver", deliver, "A tool people use")]
+
+
+def circuit(cls, w, h, cx, cy, rx, ry, k, stops, again):
+    """Five platforms on a track that goes round, with a way back from Test to Train"""
+    cubes = [box(-20, -8, 4, 15, 15, 15, GREY) + box(4, -20, 0, 13, 13, 13, WARM) + box(2, 6, 0, 16, 16, 16, GREY), box(-13, -13, 0, 28, 28, 28, BLUE), box(-13, -13, 0, 28, 28, 28, WARM)]
+    out = (f'<ellipse class="bed low" cx="{cx}" cy="{cy + 9}" rx="{rx}" ry="{ry}"/><ellipse class="bed" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/><ellipse class="belt" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/>'
+           f'<path class="again" d="{again}" marker-end="url(#{cls}-tip)"/><g class="cargo">' + "".join(f'<g transform="scale({k}) translate(-110 -118)">{c}</g>' for c in cubes) + "</g>")
+    spots = [(i, round(cx + rx * math.cos(math.radians(d))), round(cy + ry * math.sin(math.radians(d)))) for i, d in enumerate(stops)]
+    for i, x, y in sorted(spots, key=lambda t: t[2]):
+        name, make, _ = STAGES[i]
+        wide = len(name) * 8.4 + 46
+        out += (f'<g class="stop" data-n="{i}"><g class="lift"><g transform="translate({x - 110 * k:.1f} {y - 118 * k:.1f}) scale({k})">{make()}</g></g>'
+                f'<g class="tag" transform="translate({x} {y + 70 * k + 14:.0f})"><rect x="{-wide / 2:.1f}" y="-15" width="{wide:.1f}" height="30" rx="15"/><text x="{-wide / 2 + 16:.1f}" y="5.500"><tspan class="nr">{i + 1}</tspan><tspan dx="8">{name}</tspan></text></g></g>')
+    return (f'<svg class="{cls}" viewBox="0 0 {w} {h}" data-ring="{cx},{cy},{rx},{ry}" data-stops="{",".join(map(str, stops))}" role="img" aria-label="A loop of five stages: collect, clean, train, test and deliver. If the test is not good enough it goes back to training. New data starts the loop again.">'
+            f'<defs><marker id="{cls}-tip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#F0743F"/></marker></defs>{out}</svg>')
+
+
 def pipeline():
-    stages = [("Collect", collect), ("Clean", clean), ("Train", train), ("Test", test), ("Deliver", deliver)]
-    items = "\n".join(f'<li><svg viewBox="0 0 220 196" aria-hidden="true">{f()}</svg><span>{n}</span></li>' for n, f in stages)
-    return f'<div class="light"><ol class="stages">\n{items}\n</ol></div>\n'
+    wide = circuit("ring-wide", 780, 486, 390, 246, 282, 142, .82, (170, 235, 305, 370, 450), "M606 292C520 312 446 236 486 150")
+    tall = circuit("ring-tall", 360, 590, 180, 292, 112, 206, .62, (216, 288, 360, 432, 504), "M190 446C150 400 176 338 232 322")
+    says = "|".join(t for _, _, t in STAGES)
+    return f'<div class="light loop" data-says="{says}">{wide}{tall}<p class="now" aria-hidden="true"><strong>End to end</strong><span>From raw data to a working tool</span></p></div>\n'
 
 
 def icon(name):
@@ -141,7 +161,7 @@ def dashboard():
         ("Low priority", "312,400", "313,500", "\u22121,100", "5.93M", (84, 12, 4), [("D1", 188300, 189900), ("D2", 71900, 70850), ("D3", 52200, 52750)],
          [("Hotel 07", "D1", 96, 22), ("Hotel 08", "D2", 81, 40), ("Hotel 09", "D1", 64, 64), ("Hotel 10", "D3", 52, 71), ("Hotel 11", "D2", 33, 30), ("Hotel 12", "D3", 12, 58)]),
     ]
-    out = '<div class="light board" data-tabs>\n<div class="board-head"><div><strong>Partner Image Inventory</strong><span>Made-up numbers</span></div><div class="tabs" hidden><div role="group" aria-label="Priority of the hotels">'
+    out = '<div class="light board" data-tabs>\n<div class="board-head"><div><strong>Partner Image Inventory</strong></div><div class="tabs" hidden><div role="group" aria-label="Priority of the hotels">'
     out += "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}">{v[0]}</button>' for i, v in enumerate(views)) + "</div></div></div>\n"
     for name, now, last, change, images, src, seg, rows in views:
         top = max(max(a, b) for _, a, b in seg)
@@ -164,10 +184,37 @@ def dashboard():
 
 
 def patterns():
-    days = "".join(f"<span>{d}</span>" for d in ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"))
-    return ('<div class="light weeks"><p class="say-now" aria-hidden="true"><span>Six months of orders</span><span>One week on top of the other</span><span>Busiest on Fridays</span></p>'
-            '<canvas role="img" aria-label="A messy line of daily orders is cut into weeks. Laid on top of each other, the weeks all peak on Friday."></canvas>'
-            f'<div class="days" aria-hidden="true">{days}</div><span class="tiny">Made-up data</span></div>\n')
+    """Customer records: first a mess, then sorted by customer and date, then the same three steps for everyone"""
+    seed = 17
+
+    def r():
+        nonlocal seed
+        seed = seed * 16807 % 2147483647
+        return seed / 2147483647
+
+    people = [("Anna Keller", "Köln", ("12 Jan", "2 Mar", "8 Jun"), ("anna keller", "Keller, A.", "Anna Keler"), ("KOELN", "Köln", "Cologne"), ("12.1.", "2026-03-02", "8 june")),
+              ("Jonas Weber", "Hamburg", ("9 Jan", "5 Mar", "11 Jun"), ("J. Weber", "WEBER", "Jonas Weber"), ("HH", "hamburg", "n/a"), ("Jan 9th", "05/03", "11.06.26")),
+              ("Miriam Vogt", "Leipzig", ("15 Jan", "3 Mar", "9 Jun"), ("Vogt M", "Miriam Vogt", "miriam vogt"), ("Leipzg", "???", "LEIPZIG"), ("15-01", "3rd March", "09/06"))]
+    prices, rough = ("29 €", "59 €", "99 €"), ("29,00", "59 EUR", "€99", "29", "59.0", "99 eur", "29 €?", "59", "99,-")
+    mixed_rows = (5, 2, 7, 0, 8, 4, 1, 6, 3)
+    swaps = {0: (2, 1), 3: (1, 0), 4: (0, 2), 7: (2, 0), 8: (1, 2)}  # rows whose first columns got mixed up
+    tiles = ""
+    for i in range(9):
+        name, city, dates, names, cities, stamps = people[i // 3]
+        step = i % 3
+        x, y = swaps.get(i, (0, 0))
+        place = {x: y, y: x}
+        cells = [(0, name, names[step]), (1, city, cities[step]), (2, dates[step], stamps[step]), (3 + step, prices[step], rough[i])]
+        for col, good, bad in cells:
+            to = place.get(col, col) if col < 3 else 3 + (step + i // 3 + 1) % 3
+            kind = "price" if col > 2 else ("opt" if col == 1 else ("date" if col == 2 else ""))
+            tiles += (f'<i class="{kind}" style="--l:var(--l{col});--w:var(--w{col});--r:{i};--ml:var(--l{to});--mr:{mixed_rows[i] + (r() - .5) * .7:.2f};--turn:{(r() - .5) * 22:.0f}deg;--wait:{r() * .5:.2f}s">'
+                      f'<span class="bad">{bad}</span><span class="good">{good}</span></i>')
+    head = "".join(f'<span class="{"opt" if i == 1 else ""}" style="--l:var(--l{i});--w:var(--w{i})">{t}</span>' for i, t in enumerate(("Customer", "City", "Date", "Basic", "Plus", "Pro")))
+    steps = "".join(f'<li><button type="button"{" aria-current=step" if i == 2 else ""}><b>{i + 1}</b><span>{t}</span></button></li>' for i, t in enumerate(('Messy<span class="opt"> data</span>', "Sorted", "Pattern")))
+    return ('<div class="light crm" data-play="3200,3400,4600" data-step="2">'
+            f'<ol class="steps">{steps}</ol><div class="records" role="img" aria-label="Nine customer records with typos and mixed up columns. Sorted by customer and date, they show that all three customers move from Basic to Plus in March and to Pro in June.">'
+            f'<div class="heads">{head}</div><div class="tiles">{tiles}</div></div></div>\n')
 
 
 if __name__ == "__main__":

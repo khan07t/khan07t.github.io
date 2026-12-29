@@ -29,97 +29,14 @@ document.querySelectorAll("[data-tabs]").forEach((box) => {
   show(0);
 });
 
-// Six months of daily orders: a messy line, then the weeks on top of each other, then what they share
-document.querySelectorAll(".weeks").forEach((box) => {
-  const canvas = box.querySelector("canvas");
-  const pen = canvas.getContext("2d");
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let seed = 23;
-  const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const WEEKS = 26;
-  const usual = [0.3, 0.26, 0.34, 0.46, 0.78, 0.48, 0.2];
-  const drift = [...Array(WEEKS)].map((_, w) => 0.14 * Math.sin(w / 3.1) + 0.24 * (random() - 0.5));
-  const noise = drift.map(() => usual.map(() => (random() + random() - 1) * 0.36));
-  const raw = noise.map((week, w) => week.map((n, d) => usual[d] + n + drift[w]));
-  const level = noise.map((week, w) => week.map((n, d) => usual[d] + n));
-  const mean = usual.map((_, d) => level.reduce((sum, week) => sum + week[d], 0) / WEEKS);
+const calmly = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ease = (k) => { k = Math.min(1, Math.max(0, k)); return k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; };
 
-  let W, H;
-  const ease = (k) => { k = Math.min(1, Math.max(0, k)); return k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; };
-  const mix = (a, b, k) => a + (b - a) * k;
-  const dayX = (d) => W * ((d + 0.5) / 7);
-  const y = (v) => H - 10 - (v + 0.12) / 1.32 * (H - 20);
-  const curve = (points) => {
-    pen.beginPath();
-    points.forEach(([x, v], i) => {
-      if (!i) return pen.moveTo(x, v);
-      const [px, pv] = points[i - 1], half = (px + x) / 2;
-      pen.bezierCurveTo(half, pv, half, v, x, v);
-    });
-    pen.stroke();
-  };
-
-  // t in seconds. 0 to 2.2 the raw line, to 5 the weeks move, to 6.4 the shared shape, then hold and fade
-  const LENGTH = 11;
-  const labels = [...box.querySelectorAll(".say-now span")];
-  const draw = (t) => {
-    pen.clearRect(0, 0, W, H);
-    pen.lineCap = pen.lineJoin = "round";
-    const back = 1 - ease((t - 10.2) / 0.8);
-    const start = ease(t / 0.7);
-    const shown = calm ? 1 : back * start;
-    const found = ease((t - 5.1) / 1.2);
-    const band = found * shown;
-    if (band) {
-      pen.globalAlpha = band;
-      const glow = pen.createLinearGradient(0, 0, 0, H);
-      glow.addColorStop(0, "rgb(255 157 115 / .3)"); glow.addColorStop(1, "rgb(255 157 115 / .04)");
-      pen.fillStyle = glow;
-      pen.fillRect(dayX(4) - W / 14, 0, W / 7, H);
-    }
-    const all = WEEKS * 7 - 1;
-    let last;
-    for (let w = 0; w < WEEKS; w++) {
-      const k = ease((t - 2.2 - w * 0.055) / 1.3);
-      const points = usual.map((_, d) => [mix(12 + (w * 7 + d) / all * (W - 24), dayX(d), k), y(mix(raw[w][d], level[w][d], k))]);
-      pen.strokeStyle = "#4C86DB";
-      if (last && k < 0.4) {
-        pen.globalAlpha = shown * (1 - k / 0.4); pen.lineWidth = 1.5;
-        curve([last, points[0]]);
-      }
-      pen.globalAlpha = shown * mix(mix(1, 0.42, k), 0.2, found); pen.lineWidth = 1.5;
-      curve(points);
-      last = points[6];
-    }
-    if (found) {
-      pen.save();
-      pen.beginPath(); pen.rect(0, 0, dayX(0) - 6 + (dayX(6) - dayX(0) + 12) * found, H); pen.clip();
-      pen.globalAlpha = shown; pen.strokeStyle = "#F0743F"; pen.lineWidth = 4.5;
-      curve(mean.map((v, d) => [dayX(d), y(v)]));
-      pen.restore();
-      const dot = ease((t - 5.9) / 0.5);
-      pen.globalAlpha = shown; pen.fillStyle = "#fff"; pen.strokeStyle = "#F0743F"; pen.lineWidth = 4;
-      if (dot) { pen.beginPath(); pen.arc(dayX(4), y(mean[4]), 8 * dot, 0, 7); pen.fill(); pen.stroke(); }
-    }
-    pen.globalAlpha = 1;
-    const step = t < 2.4 ? 0 : t < 5.2 ? 1 : 2;
-    labels.forEach((l, i) => l.classList.toggle("on", i === step && back > 0.5));
-    box.classList.toggle("stacked", t > 3.2 && back > 0.5);
-    box.classList.toggle("sure", step === 2 && back > 0.5);
-  };
-
-  let clock = calm ? 8 : 0, before, frame;
-  const size = () => {
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    W = canvas.clientWidth; H = canvas.clientHeight;
-    canvas.width = W * ratio; canvas.height = H * ratio;
-    pen.setTransform(ratio, 0, 0, ratio, 0, 0);
-    draw(clock);
-  };
-  new ResizeObserver(size).observe(canvas);
-  if (calm) return;
+// Runs a drawing only while it is on screen. The clock counts seconds and starts again at the end
+const run = (box, seconds, draw) => {
+  let clock = 0, before, frame;
   const tick = (now) => {
-    clock = (clock + Math.min(0.05, (now - (before ?? now)) / 1000)) % LENGTH;
+    clock = (clock + Math.min(0.05, (now - (before ?? now)) / 1000)) % seconds;
     before = now;
     draw(clock);
     frame = requestAnimationFrame(tick);
@@ -127,7 +44,62 @@ document.querySelectorAll(".weeks").forEach((box) => {
   new IntersectionObserver(([seen]) => {
     cancelAnimationFrame(frame); before = undefined;
     if (seen.isIntersecting) frame = requestAnimationFrame(tick);
-  }, { threshold: 0.25 }).observe(canvas);
+  }, { threshold: 0.25 }).observe(box);
+};
+
+// Goes through its steps again and again. A click on a step shows that one and waits longer
+document.querySelectorAll("[data-play]").forEach((box) => {
+  const times = box.dataset.play.split(",").map(Number);
+  const buttons = [...box.querySelectorAll(".steps button")];
+  let timer;
+  const show = (n, wait = times[n]) => {
+    clearTimeout(timer);
+    box.dataset.step = n;
+    buttons.forEach((b, i) => (i === n ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+    if (!calmly) timer = setTimeout(() => show((n + 1) % times.length), wait);
+  };
+  buttons.forEach((b, i) => b.addEventListener("click", () => show(i, 9000)));
+  if (!calmly) new IntersectionObserver(([seen]) => { clearTimeout(timer); if (seen.isIntersecting) show(0); }, { threshold: 0.35 }).observe(box);
+});
+
+// The loop: a load goes from stage to stage, once back from Test to Train, then round again
+document.querySelectorAll(".loop").forEach((box) => {
+  if (calmly) return;
+  const texts = box.dataset.says.split("|");
+  const title = box.querySelector(".now strong"), line = box.querySelector(".now span");
+  const names = ["Collect", "Clean", "Train", "Test", "Deliver"];
+  // stage, what it says, what the load looks like when it leaves, takes the way back
+  const steps = [[0, texts[0], 0], [1, texts[1], 1], [2, texts[2], 2], [3, texts[3] + " Not yet.", 2, true], [2, "Learn again", 2], [3, texts[3] + " Yes.", 2], [4, texts[4], 0]];
+  const STAY = 1.5, GO = 1;
+  const views = [...box.querySelectorAll("svg[data-ring]")].map((svg) => ({
+    ring: svg.dataset.ring.split(",").map(Number), stops: svg.dataset.stops.split(",").map(Number),
+    cargo: svg.querySelector(".cargo"), again: svg.querySelector(".again"),
+    parts: [...svg.querySelectorAll(".stop")].sort((a, b) => a.dataset.n - b.dataset.n),
+  }));
+  let last = -1;
+  run(box, steps.length * (STAY + GO), (t) => {
+    const n = Math.floor(t / (STAY + GO)), k = ease((t - n * (STAY + GO) - STAY) / GO);
+    const [stage, text, look, back] = steps[n];
+    views.forEach(({ ring: [cx, cy, rx, ry], stops, cargo, again }) => {
+      let x, y;
+      if (back) {
+        const p = again.getPointAtLength(again.getTotalLength() * k); x = p.x; y = p.y;
+      } else {
+        const to = stage === 4 ? stops[0] + 360 : stops[stage + 1];
+        const a = (stops[stage] + (to - stops[stage]) * k) * Math.PI / 180;
+        x = cx + rx * Math.cos(a); y = cy + ry * Math.sin(a);
+      }
+      cargo.setAttribute("transform", `translate(${x} ${y})`);
+    });
+    if (n === last) return;
+    last = n;
+    title.textContent = names[stage]; line.textContent = text;
+    box.classList.toggle("back", !!back);
+    views.forEach(({ cargo, parts }) => {
+      [...cargo.children].forEach((c, i) => c.toggleAttribute("hidden", i !== look));
+      parts.forEach((p, i) => p.classList.toggle("on", i === stage));
+    });
+  });
 });
 
 // Skills: point at one, or let them pass by on their own
