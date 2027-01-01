@@ -47,4 +47,6 @@ Text here. Every line that starts with ## shows up in the side menu.
 
 `assets/count.js` sends anonymous counts to GoatCounter: pages, sources, clicks on the links and how far people read. It only runs on the live site. Put a label on a link to see where visits come from, for example `https://khan07t.github.io/?ref=linkedin`. What it collects is described in `templates/privacy.html`, so change both together.
 
+The numbers are at https://khan07t.github.io/stats/. That page is not linked anywhere. It asks for a GoatCounter key with only "Read statistics" ticked, and keeps it in the browser, never in this repository.
+
 There are two CVs: `Adnan_Khan_CV_Human.pdf` (designed, made in Canva) and `Adnan_Khan_CV.pdf` (plain, for application software). Replace the file to swap one. Inside them, the website link ends in `?ref=cv-human` or `?ref=cv-ai`. The font is Figtree, under the Open Font License. Icons come from Lucide, Simple Icons and Font Awesome Free.

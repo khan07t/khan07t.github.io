@@ -87,7 +87,7 @@ def main():
     projects = sorted(map(read_project, (HERE / "content/projects").glob("*.md")), key=lambda p: p["order"])
     shared = {"site": site, "dots": alarm_dots(), "lanes": alarm_lanes(), "scene": scene()}
 
-    for folder in ("projects", "impressum", "privacy"):
+    for folder in ("projects", "impressum", "privacy", "stats"):
         shutil.rmtree(HERE / folder, ignore_errors=True)
 
     write("index.html", "home.html", projects=projects,
@@ -109,6 +109,7 @@ def main():
     write("404.html", "404.html", page_title=f"Page not found | {site['name']}", description="", **shared)
     if site["statistics"]:
         write("privacy/index.html", "privacy.html", page_title=f"Privacy | {site['name']}", description="What this site counts, and what it doesn't.", **shared)
+        write("stats/index.html", "stats.html", api=site["statistics"].removesuffix("/count"), **shared)
     if site["address"]:
         write("impressum/index.html", "impressum.html", page_title=f"Impressum | {site['name']}", description="", **shared)
 
