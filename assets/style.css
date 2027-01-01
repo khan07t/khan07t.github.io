@@ -479,3 +479,15 @@ section:nth-child(even) > .chapter { background: var(--tint); box-shadow: 0 14px
 @media (prefers-reduced-motion: no-preference) { .live .notes li { opacity: 0; transform: translateY(30px) scale(.6) rotateX(50deg); transition: none; } .live .notes li.on { opacity: 1; transform: none; transition: transform .55s cubic-bezier(.25, 1.7, .45, 1), opacity .2s; } }
 @media (max-width: 640px) { .notes { grid-template-columns: 1fr; gap: 12px; } }
 .stage:not(.live) .token { display: none; }
+
+/* One CV, two readers */
+.readers { display: flex; flex-wrap: wrap; gap: 12px; }
+.reader { display: flex; align-items: center; gap: 13px; padding: 11px 20px 12px 12px; border: 1px solid transparent; border-radius: 14px; text-decoration: none; line-height: 1.3; transition: transform .2s, filter .2s, border-color .2s; }
+.reader:hover { transform: translateY(-3px); } .reader strong { display: block; font-size: 18px; font-weight: var(--mid); } .reader small { font-size: 15px; }
+.face { display: grid; place-items: center; width: 44px; height: 44px; flex: none; } .face svg { width: 25px; height: 25px; }
+.for-human { background: linear-gradient(180deg, var(--ui-hi), var(--ui)); color: #0E2036; box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 12px 26px -12px var(--ui); } .for-human:hover { color: #0E2036; filter: brightness(1.06); } .for-human .face { border-radius: 50%; background: #1F57B8; color: #fff; }
+.for-robot { border-color: #5B7F92; background: rgb(14 26 30 / .78); color: var(--text); } .for-robot:hover { border-color: var(--ui); color: var(--text); } .for-robot strong, .for-robot small { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; } .for-robot strong { font-size: 16px; } .for-robot small { font-size: 13.5px; color: var(--ui-hi); } .for-robot .face { border-radius: 9px; background: #26404F; color: var(--ui); }
+.for-robot i { display: inline-block; width: 8px; height: 14px; margin-left: 4px; vertical-align: -2px; background: var(--ui); animation: blink 1.1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
+.hero .wink { margin: 10px 0 4px; color: var(--soft); font-size: 16px; }
+@media (max-width: 640px) { .reader { width: 100%; box-sizing: border-box; } }
+@media (prefers-reduced-motion: reduce) { .for-robot i { animation: none; } .reader:hover { transform: none; } }

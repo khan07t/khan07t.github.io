@@ -18,7 +18,9 @@ about:
 email: khan.adnan770@gmail.com
 linkedin: https://www.linkedin.com/in/adnan-khan-182380149/
 github: https://github.com/khan07t
-cv: Adnan_Khan_CV.pdf
+# Same facts, two readers: the designed one for people, the plain one for software
+cv: Adnan_Khan_CV_Human.pdf
+cv_ai: Adnan_Khan_CV.pdf
 open_to: Open to roles across Germany or fully remote
 availability: Have messy data, a slow process or a model nobody quite trusts? I'd like to hear about it. I'm in Köln and open to roles across Germany or fully remote.
 

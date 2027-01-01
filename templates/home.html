@@ -7,9 +7,12 @@
 <p class="role">{{ site.role }}</p>
 <p class="hero-intro">{{ site.intro }}</p>
 <p class="open">{{ site.open_to }}</p>
-<div class="buttons">
-<a class="button" href="{{ site.cv }}" target="_blank" rel="noopener">View my CV</a>
-{% include "icons/links.html" %}</div>
+<div class="readers">
+<a class="reader for-human" href="{{ site.cv }}" target="_blank" rel="noopener"><span class="face">{% include "icons/user-round.html" %}</span><span><strong>View my CV as a human</strong><small>Nice layout, and I'm smiling</small></span></a>
+<a class="reader for-robot" href="{{ site.cv_ai }}" target="_blank" rel="noopener"><span class="face">{% include "icons/bot.html" %}</span><span><strong>View my CV as an AI</strong><small>No photo. 100% keywords.<i></i></small></span></a>
+</div>
+<p class="wink">Same facts. It just depends who's reading.</p>
+<div class="buttons">{% include "icons/links.html" %}</div>
 </div>
 </div>
 {% endblock %}
@@ -70,7 +73,7 @@
 {% for e in site.experience %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3><span class="post">{{ e.role }}</span><span class="firm">{{ e.company }}</span></h3><p class="soft">{{ e.text }}</p></div></div>
 {% endfor %}<h3 class="sub">Education</h3>
 {% for e in site.education %}<div class="job"><div class="muted">{{ e.when }}</div><div><h3><span class="post">{{ e.role }}</span><span class="firm">{{ e.company }}</span></h3><p class="soft">{{ e.text }}</p></div></div>
-{% endfor %}<p class="links"><a href="{{ site.cv }}" target="_blank" rel="noopener">The full details are in my CV</a></p>
+{% endfor %}<p class="links">The full details are in my CV, <a href="{{ site.cv }}" target="_blank" rel="noopener">for humans</a> or <a href="{{ site.cv_ai }}" target="_blank" rel="noopener">for AI</a></p>
 </section>
 
 <section id="how-i-work">

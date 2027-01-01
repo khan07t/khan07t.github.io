@@ -43,4 +43,4 @@ Text here. Every line that starts with ## shows up in the side menu.
 
 3. Run `python build.py`, then commit and push.
 
-To swap the CV, replace `Adnan_Khan_CV.pdf`. The font is Figtree, under the Open Font License. Icons come from Lucide, Simple Icons and Font Awesome Free.
+There are two CVs: `Adnan_Khan_CV_Human.pdf` (designed, made in Canva) and `Adnan_Khan_CV.pdf` (plain, for application software). Replace the file to swap one. The font is Figtree, under the Open Font License. Icons come from Lucide, Simple Icons and Font Awesome Free.
