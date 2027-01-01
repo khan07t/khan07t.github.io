@@ -17,7 +17,8 @@
 <link rel="preload" href="{{ root }}assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ root }}{{ "assets/style.css"|fresh }}">
 <script src="{{ root }}{{ "assets/main.js"|fresh }}" defer></script>
-</head>
+{% if site.statistics %}<script src="{{ root }}{{ "assets/count.js"|fresh }}" data-to="{{ site.statistics }}" data-host="{{ site.url.split("//")[1] }}" defer></script>
+{% endif %}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {% block top %}{% endblock %}
@@ -27,7 +28,7 @@
 </header>
 <main id="main">
 {% block main %}{% endblock %}
-{% if site.address %}<footer class="small"><a href="{{ root }}impressum/">Impressum</a></footer>{% endif %}
+{% if site.statistics or site.address %}<footer class="small">{% if site.statistics and path != "privacy/" %}<a href="{{ root }}privacy/">Privacy</a>{% endif %}{% if site.address %} <a href="{{ root }}impressum/">Impressum</a>{% endif %}</footer>{% endif %}
 </main>
 </div>
 {% include "quick.html" %}

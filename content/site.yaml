@@ -21,6 +21,8 @@ github: https://github.com/khan07t
 # Same facts, two readers: the designed one for people, the plain one for software
 cv: Adnan_Khan_CV_Human.pdf
 cv_ai: Adnan_Khan_CV.pdf
+# Anonymous visit counts, see assets/count.js. Empty this to switch them off and remove the privacy page
+statistics: https://khanad.goatcounter.com/count
 open_to: Open to roles across Germany or fully remote
 availability: Have messy data, a slow process or a model nobody quite trusts? I'd like to hear about it. I'm in Köln and open to roles across Germany or fully remote.
 

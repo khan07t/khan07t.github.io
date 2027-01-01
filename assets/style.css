@@ -491,3 +491,6 @@ section:nth-child(even) > .chapter { background: var(--tint); box-shadow: 0 14px
 .hero .wink { margin: 10px 0 4px; color: var(--soft); font-size: 16px; }
 @media (max-width: 640px) { .reader { width: 100%; box-sizing: border-box; } }
 @media (prefers-reduced-motion: reduce) { .for-robot i { animation: none; } .reader:hover { transform: none; } }
+main > footer a { color: var(--soft); font-size: 15px; } main > footer a:hover { color: var(--text); }
+.home main > footer { margin-top: 24px; text-align: center; }
+@media (min-width: 900px) { .home main > footer { margin-left: -362px; } }
